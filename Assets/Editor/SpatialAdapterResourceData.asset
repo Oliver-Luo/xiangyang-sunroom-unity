@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 686286754, guid: a2005d26a7dfb4db3952cf9ed3794675, type: 3}
+  m_Name: SpatialAdapterResourceData
+  m_EditorClassIdentifier: ByteDance.PICO.SpatialAdapter.Runtime.dll::ByteDance.PICO.SpatialAdapter.SpatialAdapterResourceData
+  SpatialEngineBundlePath: 
+  PrefabLookUps: []
+  TextureLookUps: []
+  MaterialLookUps:
+  - resource: {fileID: 2100000, guid: be459da4110db4f37bcbcc7a30bee13d, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatSunPatchGold.mat.glb
+  - resource: {fileID: 2100000, guid: 9e87d3142f10b4489bafda5464fb2a67, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatTrimWood.mat.glb
+  - resource: {fileID: 2100000, guid: a435bd82398024aa89c4711653f036d8, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatSunOrbCore.mat.glb
+  - resource: {fileID: 2100000, guid: e68f859811a4c4514a34860462a61754, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatFloorOak.mat.glb
+  - resource: {fileID: 2100000, guid: bc7fcf5d0288140e1b1b6e310647d920, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatSolarArcWinter.mat.glb
+  - resource: {fileID: 2100000, guid: 85292b36dd6cb48ddbd939b3bc0630b3, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatWallSunlit.mat.glb
+  - resource: {fileID: 2100000, guid: 47e58f679e14e49d280e4db66040d9f1, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatHudGlass.mat.glb
+  - resource: {fileID: 2100000, guid: 422d4276882dd436aa28e4277c27666a, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatSunPatchSunset.mat.glb
+  - resource: {fileID: 2100000, guid: 41da3e6d9281245c7aa46e3232b9106a, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatWallSunset.mat.glb
+  - resource: {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+    path: SpatialAdapterExport/Packages/com.unity.render-pipelines.universal/Runtime/Materials/Lit.mat.glb
+  - resource: {fileID: 2100000, guid: 01a8c378c65084ac0ae51e6351b13f80, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatHudAccentCyan.mat.glb
+  - resource: {fileID: 2100000, guid: 0773cac80a7814fcab3787accf31f619, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatSkyDawn.mat.glb
+  - resource: {fileID: 2100000, guid: 20cefd5158b6c4e2581818a4f12c296e, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatHeroFloorLamp.mat.glb
+  - resource: {fileID: 2100000, guid: 5568043e9ae6746429232f47d12ac8ed, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatContactShadow.mat.glb
+  - resource: {fileID: 2100000, guid: fec64318b21f2460bbf6d8f559b90889, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatSunOrbHalo.mat.glb
+  - resource: {fileID: 2100000, guid: c9e6c19a9ce82441783a57afc8660f81, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatHeroPlant.mat.glb
+  - resource: {fileID: 2100000, guid: ff70275c1181f46e68bfcfa4ab71a009, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatSunBeamShaft.mat.glb
+  - resource: {fileID: 2100000, guid: ae518f380bba04f288e43436f4f98d4e, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatSheerCurtain.mat.glb
+  - resource: {fileID: 2100000, guid: affe91c830def4154b9e0444b82f936a, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatWallShade.mat.glb
+  - resource: {fileID: 2100000, guid: 4875c90d2ebb6425aa9b04ad709f5ea0, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatMetalBrass.mat.glb
+  - resource: {fileID: 2100000, guid: 5a34206debad94e5496d0376d360b262, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatOppBuilding.mat.glb
+  - resource: {fileID: 2100000, guid: 64858a2354a1045b196092d603352bd2, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatRugBoucle.mat.glb
+  - resource: {fileID: 2100000, guid: b9d9bcd4a1a614195a05768468608c62, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatSunBeamSunset.mat.glb
+  - resource: {fileID: 2100000, guid: faea9c3e40d834e8d8c19199c8dce96f, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatSkyNoon.mat.glb
+  - resource: {fileID: 2100000, guid: adaf5358a5c8a40c8ad8a17b62b3230c, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatWallArt.mat.glb
+  - resource: {fileID: 2100000, guid: d79e3d082bf6446c092962a33821f249, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatHeroCoffeeTable.mat.glb
+  - resource: {fileID: 2100000, guid: 72b50e10424f04166b6e8bba369d9a78, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatHeroArmchair.mat.glb
+  - resource: {fileID: 2100000, guid: c5c679aff5cca4f9e99ff9713005f29f, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatSkyDusk.mat.glb
+  - resource: {fileID: 2100000, guid: e8eefb95aa0c341cd8f7431cc4faadca, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatWindowFrame.mat.glb
+  - resource: {fileID: 2100000, guid: e48aeaa8ab24a4010bfae1088bb67dea, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatSkySunset.mat.glb
+  - resource: {fileID: 2100000, guid: 574051c5e05af4ce485d0894bb6b94a5, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatHeroSofa.mat.glb
+  - resource: {fileID: 2100000, guid: 0ad131faaa251449997241b63ca89fb8, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatHudAccentGold.mat.glb
+  - resource: {fileID: 2100000, guid: d492f810404bd4810b47a1a48fbf1566, type: 2}
+    path: SpatialAdapterExport/Assets/XiangYang/Generated/Materials/MatHudBorder.mat.glb
+  ShaderGraphLookUps: []
+  ShaderGraphResourcePaths: []
+  DefaultSpatialCameraConfiguration: {fileID: 11400000, guid: 7bf278742d7ab4f58aa7195695c41f38, type: 2}
