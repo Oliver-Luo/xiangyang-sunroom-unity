@@ -59,7 +59,7 @@
 - **架构约束与复用要点**：
   - 场景内预置 **2 个 `SpatialCamera`**：`SpatialCamera_Full`（`Unconstrained`，`OpenWindowOnLoad = true`，1:1 人尺客厅）与 `SpatialCamera_Shared`（`Constrained`，`XiangYangSharedVolumeConfig.asset`，输入 `1.60m × 1.20m × 1.28m` → 输出 `1.44m × 1.08m × 1.152m`，严格 `0.90×` 三轴等比零拉伸）。
   - 全仓严格 **`0` 个自定义 `.shader`/`.hlsl`/`.shadergraph`**、**`32 / 32`** 共享 URP Lit/Unlit 材质、**`0` 运行时 `Instantiate()`**、**`0` 材质克隆**。
-  - 所有 8 个程序化网格与 5 件 PICO SGS Hero 家具 `.obj` 均满足原点居中 Z 轴对称（`Asymmetric Z AABB = 0`），Shared Space 模式下自动隐藏天花与后墙并启用 `DioramaSectionCaps` 胡桃木/黄铜剖面切边与三道 3D 太阳轨迹弧。
+  - 所有 8 个程序化网格与 5 件 PICO AI Generation Service Hero 家具 `.obj` 均满足原点居中 Z 轴对称（`Asymmetric Z AABB = 0`），Shared Space 模式下自动隐藏天花与后墙并启用 `DioramaSectionCaps` 胡桃木/黄铜剖面切边与三道 3D 太阳轨迹弧。
 
 ### 模块 5：自动化 `BuildAndVerify` 零 GC 与 `SharedVolume` 包围盒门禁套件
 

@@ -25,15 +25,15 @@
 
 ### 2.1 五件英雄级家具 3D PBR 网格与贴图（`Assets/XiangYang/Models/` & `Assets/XiangYang/Textures/Hero/`）
 
-作者通过 **PICO SGS（Spatial Generation Service, Tripo v3.1）** 根据原创建筑软装提示词定向生成原始 3D 模型，经本地脚本后处理为原点对称（`min == -max`）的 Unity `.obj` 网格，并统一解包烘焙为 `512×512` URP/glTF 双协议 PBR 贴图组（`BaseMap`、OpenGL 切线空间 `Normal`、双协议 `R/A + G/B` `MetallicSmoothness` 与腔体增强 `AO`），无任何第三方版权模型：
+作者通过 **PICO AI Generation Service（Spatial Generation Service, Tripo v3.1）** 根据原创建筑软装提示词定向生成原始 3D 模型，经本地脚本后处理为原点对称（`min == -max`）的 Unity `.obj` 网格，并统一解包烘焙为 `512×512` URP/glTF 双协议 PBR 贴图组（`BaseMap`、OpenGL 切线空间 `Normal`、双协议 `R/A + G/B` `MetallicSmoothness` 与腔体增强 `AO`），无任何第三方版权模型：
 
 | 资产 / Asset | 网格路径 / Mesh Path | 顶点数 / Verts | 三角面 / Tris | 配套 PBR 贴图（`512×512` PNG） | 许可证 / License |
 | --- | --- | ---: | ---: | --- | --- |
-| 燕麦麻布三人沙发 | `Assets/XiangYang/Models/Hero_Sofa.obj` | 10,371 | 16,112 | `Hero_Sofa_{BaseMap,Normal,MetallicSmoothness,AO}.png` | MIT（原创；PICO SGS 辅助生成声明） |
-| 白橡木茶几（含茶壶与书籍） | `Assets/XiangYang/Models/Hero_CoffeeTable.obj` | 8,803 | 12,932 | `Hero_CoffeeTable_{BaseMap,Normal,MetallicSmoothness,AO}.png` | MIT（原创；PICO SGS 辅助生成声明） |
-| 日式白橡木与圈绒单人扶手椅 | `Assets/XiangYang/Models/Hero_Armchair.obj` | 8,542 | 11,324 | `Hero_Armchair_{BaseMap,Normal,MetallicSmoothness,AO}.png` | MIT（原创；PICO SGS 辅助生成声明） |
-| 拉丝黄铜百褶落地灯 | `Assets/XiangYang/Models/Hero_FloorLamp.obj` | 6,441 | 9,540 | `Hero_FloorLamp_{BaseMap,Normal,MetallicSmoothness,AO}.png` | MIT（原创；PICO SGS 辅助生成声明） |
-| 竖纹陶盆琴叶榕绿植 | `Assets/XiangYang/Models/Hero_Plant.obj` | 13,833 | 20,148 | `Hero_Plant_{BaseMap,Normal,MetallicSmoothness,AO}.png` | MIT（原创；PICO SGS 辅助生成声明） |
+| 燕麦麻布三人沙发 | `Assets/XiangYang/Models/Hero_Sofa.obj` | 10,371 | 16,112 | `Hero_Sofa_{BaseMap,Normal,MetallicSmoothness,AO}.png` | MIT（原创；PICO AI Generation Service 辅助生成声明） |
+| 白橡木茶几（含茶壶与书籍） | `Assets/XiangYang/Models/Hero_CoffeeTable.obj` | 8,803 | 12,932 | `Hero_CoffeeTable_{BaseMap,Normal,MetallicSmoothness,AO}.png` | MIT（原创；PICO AI Generation Service 辅助生成声明） |
+| 日式白橡木与圈绒单人扶手椅 | `Assets/XiangYang/Models/Hero_Armchair.obj` | 8,542 | 11,324 | `Hero_Armchair_{BaseMap,Normal,MetallicSmoothness,AO}.png` | MIT（原创；PICO AI Generation Service 辅助生成声明） |
+| 拉丝黄铜百褶落地灯 | `Assets/XiangYang/Models/Hero_FloorLamp.obj` | 6,441 | 9,540 | `Hero_FloorLamp_{BaseMap,Normal,MetallicSmoothness,AO}.png` | MIT（原创；PICO AI Generation Service 辅助生成声明） |
+| 竖纹陶盆琴叶榕绿植 | `Assets/XiangYang/Models/Hero_Plant.obj` | 13,833 | 20,148 | `Hero_Plant_{BaseMap,Normal,MetallicSmoothness,AO}.png` | MIT（原创；PICO AI Generation Service 辅助生成声明） |
 | **合计 / Total Hero Budget** | **5 件家具模型** | **47,990** | **70,056** | **20 张 PBR 贴图** | **MIT** |
 
 ### 2.2 建筑表面 PBR 贴图、四时段天空全景与图标（`Assets/XiangYang/Textures/Arch/` & `Assets/XiangYang/Generated/`）
