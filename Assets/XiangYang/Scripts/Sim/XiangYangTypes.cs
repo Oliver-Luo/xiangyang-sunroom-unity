@@ -50,12 +50,12 @@ namespace XiangYang.Sim
         // Standing slightly back at z_room = -1.45m frames the full window, sunlit oak floor, woven rug, coffee table & sofa!
         public static readonly Vector3 FullRoomPos = new Vector3(0.0f, 0.0f, 1.45f);
         public const float FullRoomScale = 1.0f;
-        // Ergonomic lower-right floating lectern angled gently toward viewer: 100% of buttons & 19:00 fit comfortably inside 16:9 FOV
-        // while keeping the entire sunlit rug, coffee table, sofa, plant & panoramic window unobstructed!
-        public static readonly Vector3 FullHudPos = new Vector3(0.48f, 1.12f, 1.02f);
+        // Ergonomic lower-right floating lectern angled gently toward viewer: 100% of buttons, 32pt conclusion & 19:00 fit comfortably inside 1:1 & 16:9 FOV
+        // while keeping the entire sunlit rug, coffee table, sofa, plant, windowsill props & panoramic window unobstructed!
+        public static readonly Vector3 FullHudPos = new Vector3(0.32f, 1.06f, 1.04f);
         public const float FullHudPitchDeg = 10.0f;
-        public const float FullHudYawDeg = 18.0f;
-        public const float FullHudScale = 0.82f;
+        public const float FullHudYawDeg = 13.0f;
+        public const float FullHudScale = 0.78f;
 
         // Shared Space Constrained Volume: EXACT 0.90x uniform aspect ratio across X, Y, Z -> ZERO stretching!
         // Covers Unity X [-0.80, +0.80], Y [0.72, 1.92], Z [0.36, 1.64] -> Output 1.44m x 1.08m x 1.152m bold tabletop window!
@@ -75,7 +75,7 @@ namespace XiangYang.Sim
         public const float FloorDepthRulerMaxMeters = 4.0f;
 
         // Fixed procedural mesh & Transform pool budgets (0 runtime Instantiate, 0 B GC during scrub)
-        public const int MaxSharedMaterials = 32;
+        public const int MaxSharedMaterials = 34;
         public const int SunPatchQuadCapacity = 32; // 128 vertices, 64 triangles (kept for analytic telemetry compatibility)
         public const int SunBeamQuadCapacity = 16;  // 64 vertices, 32 triangles
         public const int SunSlabPoolCapacity = 24;  // 100% Transform-driven pre-baked unit sun patch slabs (3-pane mullion shadows!)
@@ -252,6 +252,41 @@ namespace XiangYang.Sim
                 case 3: seg3Start = startHour; seg3End = endHour; break;
             }
         }
+    }
+
+    public enum DaylightGrade
+    {
+        C = 0,
+        B = 1,
+        A = 2,
+        S = 3
+    }
+
+    public enum WestSunLoadLevel
+    {
+        Low = 0,
+        Moderate = 1,
+        High = 2
+    }
+
+    /// <summary>
+    /// Precomputed year-round homebuyer daylight rating & practical advice for the current (city, orientation, floor)
+    /// preset. Pure value struct (0 heap allocation).
+    /// </summary>
+    [Serializable]
+    public struct SunlightBuyerReport
+    {
+        public DaylightGrade grade;
+        public int score;                      // 0..100 transparent heuristic index
+        public float winterDirectHours;        // Dec 21 full-day direct sunlight hours
+        public float winterPeakDepthMeters;    // Dec 21 peak direct floor penetration depth
+        public int winterSegmentCount;         // >= 2 indicates midday opposite-building occlusion split
+        public bool winterSofaLit;
+        public float bestQuiltStartHour;       // Longest continuous sunlit window (hours, Beijing time)
+        public float bestQuiltEndHour;
+        public bool hasQuiltWindow;
+        public float summerWestHours;          // Jun 21 west-sun alert hours (az 225..310, alt <= 42 deg)
+        public WestSunLoadLevel westSunLoad;
     }
 
     [Serializable]

@@ -359,6 +359,7 @@ namespace XiangYang
             SolarPosition sp = controller.CurrentSolar;
             SunPatchResult patch = controller.CurrentPatch;
             DailyDaylightMetrics daily = controller.CurrentDailyMetrics;
+            SunlightBuyerReport buyer = controller.CurrentBuyerReport;
             controller.AuditHudTexts(out int hudTotal, out int hudNonEmpty, out int hudEmpty, out string hudJoined);
 
             EmitProbe(
@@ -370,6 +371,7 @@ namespace XiangYang
                 $"\"hasDirectSun\":{BoolStr(patch.hasDirectSun)}," +
                 $"\"floorAreaSqm\":{Fmt(patch.floorAreaSqm)},\"floorMaxDepthM\":{Fmt(patch.floorMaxDepthMeters)}," +
                 $"\"hasRefDepth\":{BoolStr(controller.HasReferenceDepth)},\"refDepthM\":{Fmt(controller.ReferenceDepthMeters)}," +
+                $"\"buyerGrade\":\"{buyer.grade}\",\"buyerScore\":{buyer.score},\"westLoad\":\"{buyer.westSunLoad}\"," +
                 $"\"activeSlabs\":{patch.activeSlabCount},\"activeBeams\":{patch.activeBeamRibbonCount}," +
                 $"\"activeMotes\":{patch.activeDustMoteCount},\"hudTextsTotal\":{hudTotal},\"hudTextsEmpty\":{hudEmpty}," +
                 $"\"sofaLit\":{BoolStr(patch.sofaLit)},\"isWestSunAlert\":{BoolStr(patch.isWestSunAlert)}," +
@@ -381,7 +383,7 @@ namespace XiangYang
             EmitProbe(
                 $"{{\"app\":\"{AppId}\",\"event\":\"HUD_TEXT_AUDIT\",\"mode\":\"{modeName}\"," +
                 $"\"total\":{hudTotal},\"nonEmpty\":{hudNonEmpty},\"empty\":{hudEmpty}," +
-                $"\"passed\":{BoolStr(hudTotal >= 15 && hudEmpty == 0)},\"labels\":\"{hudJoined}\"}}");
+                $"\"passed\":{BoolStr(hudTotal >= 19 && hudEmpty == 0)},\"labels\":\"{hudJoined}\"}}");
         }
 
         private void HandleSpaceModeChanged(SpaceModeTelemetry t)

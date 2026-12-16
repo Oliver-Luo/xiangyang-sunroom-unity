@@ -96,6 +96,14 @@ namespace XiangYang.Visual
         public MeshRenderer btnSolsticeToggleBorderRenderer;
         public MeshRenderer[] termButtonBorderRenderers; // 0=Winter, 1=Spring, 2=Summer, 3=Autumn
 
+        [Header("Right-Wall Architectural Buyer Daylight Rating Plaque")]
+        public GameObject wallRatingBoardRoot;
+        public MeshRenderer wallRatingAccentBarRenderer;
+        public SpatialAdapterNativeText txtBoardTitle;
+        public SpatialAdapterNativeText txtBoardGrade;
+        public SpatialAdapterNativeText txtBoardQuilt;
+        public SpatialAdapterNativeText txtBoardAdvice;
+
         [Header("Shared Pre-Baked Materials (0 Material Cloning)")]
         public Material matWallSunlit;
         public Material matWallSunset;
@@ -163,7 +171,7 @@ namespace XiangYang.Visual
         private readonly SunPatchProjector _projector = new SunPatchProjector();
         private readonly Vector3[] _arcSampleScratch = new Vector3[XiangYangConstants.SolarArcSegmentsPerCurve + 1];
         private readonly Vector3[] _moteBasePositions = new Vector3[XiangYangConstants.SunDustMotePoolCapacity];
-        private readonly string[] _hudTextMirror = new string[15];
+        private readonly string[] _hudTextMirror = new string[19];
 
         // Current simulation state
         private int _cityIndex = XiangYangConstants.DefaultCityIndex;
@@ -194,8 +202,10 @@ namespace XiangYang.Visual
         private SolarPosition _currentSolar;
         private SunPatchResult _currentPatch;
         private DailyDaylightMetrics _dailyMetrics;
+        private SunlightBuyerReport _buyerReport;
         private int _cachedDailyKey = -1;
         private int _cachedArcKey = -1;
+        private int _cachedBuyerReportKey = -1;
 
         // Dirty keys & zero-GC delayed NativeText re-flush counters (prevents SpatialAdapter blank labels on boot/switch)
         private int _lastHudQuantizedKey = -1;
@@ -230,6 +240,7 @@ namespace XiangYang.Visual
         public SolarPosition CurrentSolar => _currentSolar;
         public SunPatchResult CurrentPatch => _currentPatch;
         public DailyDaylightMetrics CurrentDailyMetrics => _dailyMetrics;
+        public SunlightBuyerReport CurrentBuyerReport => _buyerReport;
         public SunTransformPose CoffeeTableShadowPose => _projector.CoffeeTableShadowPose;
         public SunTransformPose WorkDeskShadowPose => _projector.WorkDeskShadowPose;
         public int PostLoadInstantiateCount => _postLoadInstantiateCount;
@@ -273,6 +284,7 @@ namespace XiangYang.Visual
             _referenceTermTag = "对照";
             _cachedDailyKey = -1;
             _cachedArcKey = -1;
+            _cachedBuyerReportKey = -1;
             _lastHudQuantizedKey = -1;
 
             if (txtDisclaimer != null)
@@ -284,6 +296,7 @@ namespace XiangYang.Visual
             ApplySpaceModeLayout();
             UpdateOppositeBuildingVisual();
             RebuildDailyMetricsIfDirty();
+            RebuildBuyerReportIfDirty();
             RebuildSolarArcsIfDirty();
             ApplyScrubGeometryZeroGC(_dayOfYear, _beijingHour, syncMeshToBackend: syncBackend);
             RefreshHudTextAndHighlights(force: true, forceDirtyAllTexts: false);
@@ -425,7 +438,9 @@ namespace XiangYang.Visual
             _referenceTermTag = "对照";
             _cachedDailyKey = -1;
             _cachedArcKey = -1;
+            _cachedBuyerReportKey = -1;
             RebuildDailyMetricsIfDirty();
+            RebuildBuyerReportIfDirty();
             RebuildSolarArcsIfDirty();
             ApplyScrubGeometryZeroGC(_dayOfYear, _beijingHour, syncMeshToBackend: Application.isPlaying);
             RefreshHudTextAndHighlights(force: true);
@@ -445,7 +460,9 @@ namespace XiangYang.Visual
             _referenceTermTag = "对照";
             _cachedDailyKey = -1;
             _cachedArcKey = -1;
+            _cachedBuyerReportKey = -1;
             RebuildDailyMetricsIfDirty();
+            RebuildBuyerReportIfDirty();
             RebuildSolarArcsIfDirty();
             ApplyScrubGeometryZeroGC(_dayOfYear, _beijingHour, syncMeshToBackend: Application.isPlaying);
             RefreshHudTextAndHighlights(force: true);
@@ -476,8 +493,10 @@ namespace XiangYang.Visual
             }
             _occlusionIndex = clamped;
             _cachedDailyKey = -1;
+            _cachedBuyerReportKey = -1;
             UpdateOppositeBuildingVisual();
             RebuildDailyMetricsIfDirty();
+            RebuildBuyerReportIfDirty();
             ApplyScrubGeometryZeroGC(_dayOfYear, _beijingHour, syncMeshToBackend: Application.isPlaying);
             RefreshHudTextAndHighlights(force: true);
         }
@@ -622,10 +641,12 @@ namespace XiangYang.Visual
             _beijingHour = Mathf.Clamp(beijingHour, 0f, 24f);
             _cachedDailyKey = -1;
             _cachedArcKey = -1;
+            _cachedBuyerReportKey = -1;
 
             SetSpaceMode(sharedSpace, reason, forceEmit: true, invokeOsWindow: true);
             UpdateOppositeBuildingVisual();
             RebuildDailyMetricsIfDirty();
+            RebuildBuyerReportIfDirty();
             RebuildSolarArcsIfDirty();
             ApplyScrubGeometryZeroGC(_dayOfYear, _beijingHour, syncMeshToBackend: Application.isPlaying);
             RefreshHudTextAndHighlights(force: true, forceDirtyAllTexts: true);
@@ -647,9 +668,9 @@ namespace XiangYang.Visual
             if (tuckHudForCover && hudRoot != null && !_isSharedSpace)
             {
                 _hudDetached = true;
-                hudRoot.position = new Vector3(0.72f, 0.88f, 1.06f);
-                hudRoot.rotation = Quaternion.Euler(14.0f, 28.0f, 0f);
-                hudRoot.localScale = Vector3.one * 0.66f;
+                hudRoot.position = new Vector3(0.56f, 0.92f, 1.06f);
+                hudRoot.rotation = Quaternion.Euler(12.0f, 22.0f, 0f);
+                hudRoot.localScale = Vector3.one * 0.64f;
             }
         }
 
@@ -1783,9 +1804,85 @@ namespace XiangYang.Visual
             SetNativeTextSafe(13, txtDisclaimer, XiangYangConstants.ComplianceDisclaimer, forceDirtyAllTexts, writeStatic: forceDirtyAllTexts);
             SetNativeTextSafe(14, txtBtnSolsticeToggle, solsticeBtnStr, forceDirtyAllTexts);
 
+            RefreshWallRatingBoardTexts(city, orient, occTag, forceDirtyAllTexts);
+
             AssignSharedMaterialZeroGC(btnAutoPlayBorderRenderer, _autoPlay ? matHudAccentGold : matHudBorder);
             AssignSharedMaterialZeroGC(btnSpaceBorderRenderer, _isSharedSpace ? matHudAccentGold : matHudAccentCyan);
             UpdateTermButtonHighlightsZeroGC();
+        }
+
+        private void RebuildBuyerReportIfDirty()
+        {
+            int key = (_cityIndex << 16) | (_orientationIndex << 8) | _occlusionIndex;
+            if (key == _cachedBuyerReportKey) return;
+            _cachedBuyerReportKey = key;
+
+            CitySpec city = XiangYangCatalog.Cities[_cityIndex];
+            OrientationSpec orient = XiangYangCatalog.Orientations[_orientationIndex];
+            OcclusionPreset occ = XiangYangCatalog.Occlusions[_occlusionIndex];
+            _buyerReport = _projector.ComputeBuyerReport(city, orient, occ);
+        }
+
+        private void RefreshWallRatingBoardTexts(in CitySpec city, in OrientationSpec orient, string occTag, bool forceDirty)
+        {
+            RebuildBuyerReportIfDirty();
+
+            string titleStr = $"买房采光评级 · {city.nameCn} · {orient.nameCn} · {occTag}";
+            string gradeStr;
+            Material accentMat;
+            switch (_buyerReport.grade)
+            {
+                case DaylightGrade.S:
+                    gradeStr = $"★ S 级 · 黄金采光 ({_buyerReport.score}分)";
+                    accentMat = matHudAccentGold;
+                    break;
+                case DaylightGrade.A:
+                    gradeStr = $"★ A 级 · 优质采光 ({_buyerReport.score}分)";
+                    accentMat = matSolarArcWinter;
+                    break;
+                case DaylightGrade.B:
+                    gradeStr = $"★ B 级 · 采光一般 ({_buyerReport.score}分)";
+                    accentMat = matHudAccentCyan;
+                    break;
+                default:
+                    gradeStr = $"★ C 级 · 采光偏弱 ({_buyerReport.score}分)";
+                    accentMat = matHudBorder;
+                    break;
+            }
+
+            string winHrs = _buyerReport.winterDirectHours.ToString("0.0", CultureInfo.InvariantCulture);
+            string quiltStr = _buyerReport.hasQuiltWindow
+                ? $"{FormatHourMinute(_buyerReport.bestQuiltStartHour)}-{FormatHourMinute(_buyerReport.bestQuiltEndHour)}"
+                : "冬至无连续直晒";
+            string quiltLine = $"冬至 {winHrs}h · 最佳晒被 {quiltStr}";
+
+            string westTag = _buyerReport.westSunLoad == WestSunLoadLevel.High
+                ? "西晒: 强"
+                : (_buyerReport.westSunLoad == WestSunLoadLevel.Moderate ? "西晒: 中" : "西晒: 低");
+
+            string adviceNote;
+            if (_buyerReport.westSunLoad == WestSunLoadLevel.High)
+                adviceNote = "夏午高热负荷，建议配遮光帘";
+            else if (_buyerReport.winterSegmentCount >= 2)
+                adviceNote = "低层正午遮断，冬季体感偏冷";
+            else if (_buyerReport.winterDirectHours < 2.0f)
+                adviceNote = "冬至不足2h，慎选低采光户型";
+            else if (_buyerReport.grade == DaylightGrade.S)
+                adviceNote = "冬暖夏凉，沙发全天暖阳首选";
+            else if (_buyerReport.grade == DaylightGrade.A)
+                adviceNote = "全季采光均衡，日常晒被充足";
+            else
+                adviceNote = "仅半日直射，注意楼距与时段";
+
+            string adviceLine = $"{westTag} · {adviceNote}";
+
+            SetNativeTextSafe(15, txtBoardTitle, titleStr, forceDirty);
+            SetNativeTextSafe(16, txtBoardGrade, gradeStr, forceDirty);
+            SetNativeTextSafe(17, txtBoardQuilt, quiltLine, forceDirty);
+            SetNativeTextSafe(18, txtBoardAdvice, adviceLine, forceDirty);
+
+            if (wallRatingAccentBarRenderer != null && accentMat != null)
+                AssignSharedMaterialZeroGC(wallRatingAccentBarRenderer, accentMat);
         }
 
         private void SetNativeTextSafe(int slot, SpatialAdapterNativeText nt, string value, bool forceDirty, bool writeStatic = true)

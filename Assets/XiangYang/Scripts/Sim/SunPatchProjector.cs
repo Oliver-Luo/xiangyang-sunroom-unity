@@ -475,6 +475,103 @@ namespace XiangYang.Sim
             return metrics;
         }
 
+        /// <summary>
+        /// Evaluates a transparent year-round buyer sunlight diagnosis (S/A/B/C grade, best continuous quilt-drying
+        /// window on Winter Solstice, and Summer Solstice west-sun thermal load). Strictly 0 B GC!
+        /// </summary>
+        public SunlightBuyerReport ComputeBuyerReport(
+            in CitySpec city,
+            in OrientationSpec orientation,
+            in OcclusionPreset occlusion)
+        {
+            const float stepHours = 1.0f / 6.0f; // 10 minutes
+            const int sampleCount = 97;          // 05:00 .. 21:00 inclusive
+
+            // 1. Winter Solstice (Dec 21) full-day sunlight, peak floor depth & continuous segments
+            DailyDaylightMetrics winterDaily = ComputeDailyMetrics(city, orientation, occlusion, XiangYangConstants.DayWinterSolstice);
+            float winterPeakDepth = 0f;
+            for (int i = 0; i < sampleCount; ++i)
+            {
+                float h = 5.0f + i * stepHours;
+                SolarPosition sp = SolarAstronomy.ComputeSolarPosition(city.latDeg, city.lonDeg, XiangYangConstants.DayWinterSolstice, h);
+                if (!sp.isAboveHorizon || sp.altitudeDeg <= 1.0) continue;
+                Project(sp, orientation.azimuthDeg, occlusion, writeMeshBuffers: false, out SunPatchResult r);
+                if (r.hasDirectSun && r.floorMaxDepthMeters > winterPeakDepth)
+                    winterPeakDepth = r.floorMaxDepthMeters;
+            }
+
+            // Pick longest continuous sunlit window on Dec 21 as prime quilt-drying interval
+            float bestStart = 0f;
+            float bestEnd = 0f;
+            float bestSpan = 0f;
+            for (int s = 0; s < winterDaily.segmentCount; ++s)
+            {
+                winterDaily.GetSegment(s, out float a, out float b);
+                float span = b - a;
+                if (span > bestSpan)
+                {
+                    bestSpan = span;
+                    bestStart = a;
+                    bestEnd = b;
+                }
+            }
+
+            // 2. Summer Solstice (Jun 21) afternoon west-sun thermal load hours
+            int summerWestSamples = 0;
+            for (int i = 0; i < sampleCount; ++i)
+            {
+                float h = 5.0f + i * stepHours;
+                SolarPosition sp = SolarAstronomy.ComputeSolarPosition(city.latDeg, city.lonDeg, XiangYangConstants.DaySummerSolstice, h);
+                if (!sp.isAboveHorizon || sp.altitudeDeg <= 1.0) continue;
+                Project(sp, orientation.azimuthDeg, occlusion, writeMeshBuffers: false, out SunPatchResult r);
+                if (r.hasDirectSun && r.isWestSunAlert)
+                    summerWestSamples++;
+            }
+            float summerWestHours = summerWestSamples * stepHours;
+
+            WestSunLoadLevel westLoad = summerWestHours >= 2.5f
+                ? WestSunLoadLevel.High
+                : (summerWestHours >= 1.0f ? WestSunLoadLevel.Moderate : WestSunLoadLevel.Low);
+
+            // 3. Transparent composite score (0..100)
+            float hoursScore = Mathf.Clamp01(winterDaily.directSunHours / 6.0f) * 52.0f;
+            float depthScore = Mathf.Clamp01(winterPeakDepth / 3.5f) * 24.0f;
+            float sofaScore = winterDaily.everHitsSofa ? 12.0f : 0.0f;
+            float continuityScore = (winterDaily.segmentCount == 1 && winterDaily.directSunHours >= 3.0f)
+                ? 12.0f
+                : (winterDaily.segmentCount >= 2 ? -18.0f : 0.0f);
+            float westPenalty = westLoad == WestSunLoadLevel.High
+                ? -16.0f
+                : (westLoad == WestSunLoadLevel.Moderate ? -6.0f : 0.0f);
+
+            int score = Mathf.Clamp(Mathf.RoundToInt(hoursScore + depthScore + sofaScore + continuityScore + westPenalty), 0, 100);
+
+            DaylightGrade grade;
+            if (score >= 82 && winterDaily.directSunHours >= 5.5f && westLoad != WestSunLoadLevel.High)
+                grade = DaylightGrade.S;
+            else if (score >= 64 && winterDaily.directSunHours >= 3.5f && westLoad != WestSunLoadLevel.High)
+                grade = DaylightGrade.A;
+            else if (score >= 42 && winterDaily.directSunHours >= 2.0f)
+                grade = DaylightGrade.B;
+            else
+                grade = DaylightGrade.C;
+
+            return new SunlightBuyerReport
+            {
+                grade = grade,
+                score = score,
+                winterDirectHours = winterDaily.directSunHours,
+                winterPeakDepthMeters = winterPeakDepth,
+                winterSegmentCount = winterDaily.segmentCount,
+                winterSofaLit = winterDaily.everHitsSofa,
+                bestQuiltStartHour = bestStart,
+                bestQuiltEndHour = bestEnd,
+                hasQuiltWindow = bestSpan >= 0.30f,
+                summerWestHours = summerWestHours,
+                westSunLoad = westLoad
+            };
+        }
+
         // =========================================================================
         // Analytic Opposite-Building Occlusion (Roofline + Lateral Facade Edges)
         // =========================================================================

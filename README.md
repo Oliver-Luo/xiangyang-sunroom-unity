@@ -1,6 +1,6 @@
 # 向阳 · XiangYang (Sunroom) — Unity 6 完整开源源码仓
 
-> **v2.0.0 · PICO Space Program 2026（Unity 空间应用创作赛道）** · Unity 6 (`6000.3.25f1`) + PICO Unity Spatial (`SpatialAdapter` `6.3.0`)  
+> **v3.0.0 · PICO Space Program 2026（Unity 空间应用创作赛道）** · Unity 6 (`6000.3.25f1`) + PICO Unity Spatial (`SpatialAdapter` `6.3.0`)  
 > **VibeLab Android 发布与评审仓**：[Oliver-Luo/xiangyang-sunroom](https://github.com/Oliver-Luo/xiangyang-sunroom) · **二次开发指南**：[SECONDARY_DEVELOPMENT_GUIDE.md](SECONDARY_DEVELOPMENT_GUIDE.md) · **资产来源与许可**：[THIRD_PARTY_ASSETS.md](THIRD_PARTY_ASSETS.md)  
 > **免责声明**：天文几何日照模拟 · 仅供参考，不构成购房或建筑日照合规依据
 
@@ -14,15 +14,15 @@
 | --- | --- | --- |
 | **1. 离线 NOAA/Spencer 天文日照与真太阳时求解器** | [`Assets/XiangYang/Scripts/Sim/SolarAstronomy.cs`](Assets/XiangYang/Scripts/Sim/SolarAstronomy.cs)<br>[`Assets/XiangYang/Scripts/Sim/XiangYangTypes.cs`](Assets/XiangYang/Scripts/Sim/XiangYangTypes.cs) | 纯离线双精度 C# 求解赤纬 $\delta$、均时差（EoT）、北京时间（UTC+8，$120^\circ\text{E}$）经度校正与无奇异点方位角；3 次不动点迭代锁定真太阳正午与「冬夏瞬切」真太阳时（误差 `< 0.001 min`），内置 8 座中国城市经纬度表，**0 网络、0 地图、0 B GC** |
 | **2. 纯解析地板/墙面光斑投影器与 0–4m+ 黄铜进深尺** | [`Assets/XiangYang/Scripts/Sim/SunPatchProjector.cs`](Assets/XiangYang/Scripts/Sim/SunPatchProjector.cs)<br>[`Assets/XiangYang/Scripts/Visual/XiangYangController.cs`](Assets/XiangYang/Scripts/Visual/XiangYangController.cs) | 零实时阴影贴图、零物理射线、零自定义 HLSL：通过射线-平面解析交点与 2D Sutherland-Hodgman 裁剪实时投影至地板（最大裁剪进深 `4.38 m`）、三面内墙及沙发/茶几/书桌，驱动 3 窗格体积丁达尔光束、家具动态地影与客厅 `0–4.0 m` 黄铜地板进深尺（`4m+` 双线止档 + 青色对照标 + 32pt 精确读数 `4.38m(4m+)`） |
-| **3. 对面 18 层楼射线遮挡与真实分段日照时间轴** | [`Assets/XiangYang/Scripts/Sim/SunPatchProjector.cs`](Assets/XiangYang/Scripts/Sim/SunPatchProjector.cs)<br>[`Assets/XiangYang/Scripts/Visual/XiangYangController.cs`](Assets/XiangYang/Scripts/Visual/XiangYangController.cs) | 将对面 18 层楼屋檐高程与左右立面边界解析反投至 `2.20 m × 1.60 m` 窗洞拆分为未遮挡子窗洞，支持 `3F (距25m)` / `10F (距35m)` / `22F (无遮挡)`；10 分钟步长全零分配扫描全日日照，自动输出多段独立直射区间（3F 冬至正午遮挡真实拆为上午/下午 2 段金条）与午后西晒预警 |
-| **4. 0-HLSL SpatialAdapter Shared / Full 双空间建筑沙盘构建器** | [`Assets/Editor/XiangYangSceneBuilder.cs`](Assets/Editor/XiangYangSceneBuilder.cs)<br>[`Assets/Editor/XiangYangProceduralAssets.cs`](Assets/Editor/XiangYangProceduralAssets.cs) | 严格 **`0` 自定义 HLSL**、**`32/32` 共享 URP 材质**、**`0` 运行时 `Instantiate()`**；场景预置双 `SpatialCamera`，一键在 **Full Space（1:1 人尺客厅）** 与 **Shared Space（`1.44m × 1.08m × 1.152m`、`0.90×` 严格等比零拉伸建筑剖面沙盘 + 胡桃木/黄铜剖面切边 + 冬/春秋/夏三道 3D 太阳轨迹弧）** 间无缝切换 |
-| **5. 自动化 `BuildAndVerify` 零 GC 与 `SharedVolume` 门禁套件** | [`Assets/Editor/XiangYangVerifier.cs`](Assets/Editor/XiangYangVerifier.cs)<br>[`Assets/Editor/XiangYangSceneBuilder.cs`](Assets/Editor/XiangYangSceneBuilder.cs)<br>[`Assets/XiangYang/Scripts/XiangYangProbeRunner.cs`](Assets/XiangYang/Scripts/XiangYangProbeRunner.cs) | Unity Batchmode 无头验证：覆盖北/上/乌鲁木齐天文精度、冬夏瞬切、3F vs 22F 遮挡与分段日照、100 次双空间切换、全 3D 包围盒 `SharedVolume` 零越界（`3F/10F/22F + 6°` 特写）、全年 365 天 × 12 小时（`4,380` 次）及完整拖拽热路径 **`0 B` GC**，以及零网络 API / 免责声明合规检查 |
+| **3. 对面 18 层楼射线遮挡、分段日照与右墙买房采光评级** | [`Assets/XiangYang/Scripts/Sim/SunPatchProjector.cs`](Assets/XiangYang/Scripts/Sim/SunPatchProjector.cs)<br>[`Assets/XiangYang/Scripts/Visual/XiangYangController.cs`](Assets/XiangYang/Scripts/Visual/XiangYangController.cs) | 将对面 18 层楼屋檐高程与左右立面边界解析反投至 `2.20 m × 1.60 m` 窗洞拆分为未遮挡子窗洞，支持 `3F (距25m)` / `10F (距35m)` / `22F (无遮挡)`；10 分钟步长零分配扫描全日日照，自动输出多段独立直射区间、`S/A/B/C` 买房采光评级与得分、最长连续「最佳晒被时段」及夏至西晒热负荷预警 |
+| **4. 0-HLSL SpatialAdapter Shared / Full 双空间建筑沙盘构建器** | [`Assets/Editor/XiangYangSceneBuilder.cs`](Assets/Editor/XiangYangSceneBuilder.cs)<br>[`Assets/Editor/XiangYangProceduralAssets.cs`](Assets/Editor/XiangYangProceduralAssets.cs) | 严格 **`0` 自定义 HLSL**、**`34/34` 共享 URP 材质**、**`0` 运行时 `Instantiate()`**；场景预置双 `SpatialCamera`、右墙胡桃木黄铜采光诊断牌与 7 件实雕 PBR 模型（含窗台晒太阳橘猫与黄铜赤道浑天仪日晷），一键在 **Full Space（1:1 人尺客厅）** 与 **Shared Space（`1.44m × 1.08m × 1.152m`、`0.90×` 严格等比零拉伸建筑剖面沙盘 + 3D 太阳轨迹弧）** 间无缝切换 |
+| **5. 自动化 `BuildAndVerify` 零 GC、采光评级与 `SharedVolume` 门禁套件** | [`Assets/Editor/XiangYangVerifier.cs`](Assets/Editor/XiangYangVerifier.cs)<br>[`Assets/Editor/XiangYangSceneBuilder.cs`](Assets/Editor/XiangYangSceneBuilder.cs)<br>[`Assets/XiangYang/Scripts/XiangYangProbeRunner.cs`](Assets/XiangYang/Scripts/XiangYangProbeRunner.cs) | Unity Batchmode 无头验证：覆盖北/上/乌鲁木齐天文精度、Gate 1j 买房采光评级（22F S 级 100 分 vs 3F B 级 56 分）、冬夏瞬切、3F vs 22F 遮挡与分段日照、100 次双空间切换、全 3D 包围盒 `SharedVolume` 零越界、`19/19` NativeText 非空零裁切、全年 365 天 × 12 小时（`4,380` 次）及完整拖拽热路径 **`0 B` GC** |
 
 ---
 
 ## 天文精度交叉核验（3 城 × 4 节气） / Astronomical Accuracy Verification
 
-基于本仓 v2.0.0 运行时 C# 源码（`SolarAstronomy.cs`、`SunPatchProjector.cs`、`XiangYangTypes.cs`），将正午太阳高度角与室内直射进深与标准教科书赤纬公式（$\delta \in \{0^\circ, \pm 23.44^\circ\}$，$\alpha_{\text{std}} = 90^\circ - |\varphi - \delta|$）逐项交叉核验：
+基于本仓 v3.0.0 运行时 C# 源码（`SolarAstronomy.cs`、`SunPatchProjector.cs`、`XiangYangTypes.cs`），将正午太阳高度角与室内直射进深与标准教科书赤纬公式（$\delta \in \{0^\circ, \pm 23.44^\circ\}$，$\alpha_{\text{std}} = 90^\circ - |\varphi - \delta|$）逐项交叉核验：
 
 - **测试条件**：正南朝向（$180^\circ$）、高层开阔 `22F`（无遮挡）、各城市当地真太阳正午（时角 $HA = 0.00^\circ$）；纯晴空直射平行光束几何投影（不含大气折射、云层散射与外挑阳台遮檐）。
 - **标准客厅几何**：净宽 `3.80 m` × 进深 `4.40 m` × 层高 `2.80 m`；全景窗宽 `2.20 m`、窗台高 `0.75 m`、窗顶过梁高 `2.35 m`；地板接收面 `y = 0.012 m`，室内地板裁剪进深上限为 **`4.38 m`**（超限时多余光斑投射至后墙，地板 `0–4.0 m` 黄铜标尺停靠于 `4m+` 止档且 32pt HUD 精确标示 `4.38m(4m+)`）。
@@ -54,8 +54,8 @@
 
 - **Unity 版本**：Unity 6 (`6000.3.25f1`) + URP `17.3.0` + PICO Unity Spatial (`SpatialAdapter` `6.3.0`)
 - **核心脚本**：`10` 个 100% 原创 C# 源码文件（`7` 个运行时脚本 + `3` 个编辑器建场/验证脚本，`0` 个模板脚本）
-- **自定义着色器**：**`0` 个 `.shader`/`.hlsl`/`.shadergraph`**（32/32 共享 URP Lit/Unlit 材质，100% 兼容 PICO SpatialAdapter 零自定义着色器管线）
-- **资产洁净度**：5 件原创 Hero 家具 PBR 模型 + 8 个程序化倒角网格 + 34 个 SpatialAdapter `.glb`；0 外部字体、0 外部音频、0 付费资源包、0 密钥与本机路径，全仓约 `41.9 MiB`（最大单文件 `13.56 MiB`，无需 Git LFS）
+- **自定义着色器**：**`0` 个 `.shader`/`.hlsl`/`.shadergraph`**（34/34 共享 URP Lit/Unlit 材质，100% 兼容 PICO SpatialAdapter 零自定义着色器管线）
+- **资产洁净度**：7 件原创 Hero PBR 模型（含窗台晒太阳橘猫与黄铜赤道浑天仪日晷，总计 `93,114` 面 / 28 张贴图）+ 8 个程序化倒角网格 + 36 个 SpatialAdapter `.glb`；0 外部字体、0 外部音频、0 付费资源包、0 密钥与本机路径（无需 Git LFS）
 
 ---
 

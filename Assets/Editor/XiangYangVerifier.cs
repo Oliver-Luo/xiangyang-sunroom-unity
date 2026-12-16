@@ -250,11 +250,36 @@ namespace XiangYang.Editor
 
             controller.InitializeForHeadlessVerification();
 
+            // 1j. Buyer Sunlight Rating Plaque Gate (S on Beijing South 22F, < S with split gap on 3F, High west-sun on West 22F)
+            SunlightBuyerReport repSouth22F = controller.CurrentBuyerReport;
+            bool south22FOk = repSouth22F.grade == DaylightGrade.S
+                && repSouth22F.westSunLoad == WestSunLoadLevel.Low
+                && repSouth22F.hasQuiltWindow
+                && repSouth22F.winterDirectHours >= 8.0f;
+
+            controller.ApplyScenario(0, 0, 0, XiangYangConstants.DayWinterSolstice, (float)report.beijingDec21NoonHour, sharedSpace: false, reason: "verify_buyer_3f");
+            SunlightBuyerReport repSouth3F = controller.CurrentBuyerReport;
+            bool south3FOk = repSouth3F.grade < DaylightGrade.S && repSouth3F.winterSegmentCount == 2;
+
+            controller.ApplyScenario(0, 3, 2, XiangYangConstants.DaySummerSolstice, 17.50f, sharedSpace: false, reason: "verify_buyer_west");
+            SunlightBuyerReport repWest22F = controller.CurrentBuyerReport;
+            bool west22FOk = repWest22F.westSunLoad == WestSunLoadLevel.High && repWest22F.grade < DaylightGrade.S;
+
+            if (!south22FOk || !south3FOk || !west22FOk)
+            {
+                failures.Add(
+                    $"Buyer Daylight Rating Gate FAILED: S22F=({repSouth22F.grade},{repSouth22F.score},{repSouth22F.westSunLoad}), " +
+                    $"S3F=({repSouth3F.grade},{repSouth3F.score},segs={repSouth3F.winterSegmentCount}), " +
+                    $"W22F=({repWest22F.grade},{repWest22F.score},west={repWest22F.westSunLoad}/{repWest22F.summerWestHours:0.0}h).");
+            }
+
+            controller.InitializeForHeadlessVerification();
+
             if (controller.skyBackdropRenderers == null || controller.skyBackdropRenderers.Length != 4)
                 failures.Add($"4-panel centered-box ExteriorSkyBackdrop missing! count={controller.skyBackdropRenderers?.Length ?? 0}.");
             controller.AuditHudTexts(out int hudTotal, out int hudNonEmpty, out int hudEmpty, out _);
-            if (hudTotal < 15 || hudEmpty != 0)
-                failures.Add($"HUD NativeText audit FAILED: total={hudTotal}, nonEmpty={hudNonEmpty}, empty={hudEmpty}.");
+            if (hudTotal < 19 || hudEmpty != 0)
+                failures.Add($"HUD + Wall Rating Plaque NativeText audit FAILED: total={hudTotal}, nonEmpty={hudNonEmpty}, empty={hudEmpty}.");
 
             // =========================================================================
             // GATE 2: 100x Shared <-> Full Space Dual SpatialCamera Switch Stress Gate

@@ -150,14 +150,16 @@ namespace XiangYang.Editor
             if (!File.Exists(AppIconPath))
                 XiangYangProceduralAssets.BuildAppIconTexture(AppIconPath);
 
-            // 1B. Load 5 Hero Furniture PBR Texture Sets (BaseMap + Normal + MetallicSmoothness + AO)
+            // 1B. Load 7 Hero Furniture & Windowsill PBR Texture Sets (BaseMap + Normal + MetallicSmoothness + AO)
             LoadHeroTextureSet("Sofa", out Texture2D texSofaBase, out Texture2D texSofaNorm, out Texture2D texSofaMS, out Texture2D texSofaAO);
             LoadHeroTextureSet("CoffeeTable", out Texture2D texTableBase, out Texture2D texTableNorm, out Texture2D texTableMS, out Texture2D texTableAO);
             LoadHeroTextureSet("Armchair", out Texture2D texChairBase, out Texture2D texChairNorm, out Texture2D texChairMS, out Texture2D texChairAO);
             LoadHeroTextureSet("FloorLamp", out Texture2D texLampBase, out Texture2D texLampNorm, out Texture2D texLampMS, out Texture2D texLampAO);
             LoadHeroTextureSet("Plant", out Texture2D texPlantBase, out Texture2D texPlantNorm, out Texture2D texPlantMS, out Texture2D texPlantAO);
+            LoadHeroTextureSet("SunCat", out Texture2D texSunCatBase, out Texture2D texSunCatNorm, out Texture2D texSunCatMS, out Texture2D texSunCatAO);
+            LoadHeroTextureSet("Sundial", out Texture2D texSundialBase, out Texture2D texSundialNorm, out Texture2D texSundialMS, out Texture2D texSundialAO);
 
-            // 2. Procedural architectural meshes + 5 Origin-Symmetric Hero PBR Meshes
+            // 2. Procedural architectural meshes + 7 Origin-Symmetric Hero PBR Meshes
             Mesh boxMesh = XiangYangProceduralAssets.BuildChamferedBoxMesh(MeshesDir);
             Mesh cylMesh = XiangYangProceduralAssets.BuildChamferedCylinderMesh(MeshesDir);
             Mesh sphereMesh = XiangYangProceduralAssets.BuildSmoothSphereMesh(MeshesDir);
@@ -172,6 +174,8 @@ namespace XiangYang.Editor
             Mesh heroArmchairMesh = LoadRequiredHeroMesh($"{HeroModelsDir}/Hero_Armchair.obj");
             Mesh heroLampMesh = LoadRequiredHeroMesh($"{HeroModelsDir}/Hero_FloorLamp.obj");
             Mesh heroPlantMesh = LoadRequiredHeroMesh($"{HeroModelsDir}/Hero_Plant.obj");
+            Mesh heroSunCatMesh = LoadRequiredHeroMesh($"{HeroModelsDir}/Hero_SunCat.obj");
+            Mesh heroSundialMesh = LoadRequiredHeroMesh($"{HeroModelsDir}/Hero_Sundial.obj");
 
             // 3. Shared Material Library: EXACTLY 32 .mat assets (<= 32 hard budget, 0 custom HLSL!)
             // Architectural Shell & Dynamic Room Mood (1..10)
@@ -186,13 +190,15 @@ namespace XiangYang.Editor
             Material matSheerCurtain = BuildTransparentLitMaterial("MatSheerCurtain", new Color(0.98f, 0.96f, 0.91f, 0.74f), 0.0f, 0.12f, new Color(0.11f, 0.10f, 0.085f, 1f), 2996, CullMode.Off); // 9
             Material matMetalBrass = BuildLitMaterial("MatMetalBrass", Hex("#D4AE60"), 0.84f, 0.78f, new Color(0.05f, 0.035f, 0.012f, 1f)); // 10
 
-            // 5 Hero PBR Furniture Materials + Soft Contact / Moving Floor Shadow (11..16)
+            // 7 Hero PBR Furniture & Windowsill Materials + Soft Contact / Moving Floor Shadow (11..18)
             Material matHeroSofa = BuildLitPbrMaterial("MatHeroSofa", Color.white, texSofaBase, texSofaNorm, 1.0f, texSofaMS, texSofaAO, 1.0f, 1.0f, 0.85f, new Color(0.030f, 0.026f, 0.020f, 1f)); // 11
             Material matHeroCoffeeTable = BuildLitPbrMaterial("MatHeroCoffeeTable", Color.white, texTableBase, texTableNorm, 1.0f, texTableMS, texTableAO, 1.0f, 1.0f, 0.85f, new Color(0.020f, 0.016f, 0.010f, 1f)); // 12
             Material matHeroArmchair = BuildLitPbrMaterial("MatHeroArmchair", Color.white, texChairBase, texChairNorm, 1.0f, texChairMS, texChairAO, 1.0f, 1.0f, 0.85f, new Color(0.026f, 0.022f, 0.016f, 1f)); // 13
             Material matHeroFloorLamp = BuildLitPbrMaterial("MatHeroFloorLamp", Color.white, texLampBase, texLampNorm, 1.0f, texLampMS, texLampAO, 1.0f, 1.0f, 0.85f, new Color(0.035f, 0.028f, 0.018f, 1f)); // 14
             Material matHeroPlant = BuildLitPbrMaterial("MatHeroPlant", Color.white, texPlantBase, texPlantNorm, 1.0f, texPlantMS, texPlantAO, 1.0f, 1.0f, 0.85f, new Color(0.010f, 0.014f, 0.008f, 1f)); // 15
-            Material matContactShadow = BuildTransparentUnlitMaterial("MatContactShadow", Color.white, texContactShadow, 3002, CullMode.Off); // 16
+            Material matHeroSunCat = BuildLitPbrMaterial("MatHeroSunCat", Color.white, texSunCatBase, texSunCatNorm, 1.0f, texSunCatMS, texSunCatAO, 1.0f, 1.0f, 0.85f, new Color(0.042f, 0.028f, 0.016f, 1f)); // 16
+            Material matHeroSundial = BuildLitPbrMaterial("MatHeroSundial", Color.white, texSundialBase, texSundialNorm, 1.0f, texSundialMS, texSundialAO, 1.0f, 1.0f, 0.85f, new Color(0.045f, 0.034f, 0.015f, 1f)); // 17
+            Material matContactShadow = BuildTransparentUnlitMaterial("MatContactShadow", Color.white, texContactShadow, 3002, CullMode.Off); // 18
 
             // Exterior High-Rise Context & 4 Photorealistic Skies (17..21)
             Material matOppBuilding = BuildLitPbrMaterial("MatOppBuilding", Color.white, texOppBase, texOppNorm, 1.15f, texOppMS, null, 1.0f, 1.0f, 0.85f, new Color(0.042f, 0.040f, 0.038f, 1f)); // 17
@@ -341,9 +347,9 @@ namespace XiangYang.Editor
             GameObject frontLintel = CreateMeshChild("FrontWallLintel", shellRoot.transform, boxMesh, matWallSunlit,
                 new Vector3(0f, 2.63f, 2.30f), Quaternion.identity, new Vector3(2.38f, 0.60f, 0.22f));
 
-            // Recessed architectural walnut window sill & anodized charcoal-bronze 3-pane casement frame/mullions
+            // Deep architectural oak bay window sill (top flush at y = 0.7575m, z in [2.00..2.36]) & anodized charcoal-bronze 3-pane casement frame/mullions
             CreateMeshChild("WindowSillOak", shellRoot.transform, boxMesh, matTrimWood,
-                new Vector3(0f, 0.735f, 2.24f), Quaternion.identity, new Vector3(2.30f, 0.045f, 0.28f));
+                new Vector3(0f, 0.735f, 2.18f), Quaternion.identity, new Vector3(2.30f, 0.045f, 0.36f));
             CreateMeshChild("WindowFrameTop", shellRoot.transform, boxMesh, matWindowFrame,
                 new Vector3(0f, 2.34f, 2.26f), Quaternion.identity, new Vector3(2.22f, 0.05f, 0.09f));
             CreateMeshChild("WindowFrameBottom", shellRoot.transform, boxMesh, matWindowFrame,
@@ -468,13 +474,18 @@ namespace XiangYang.Editor
             sectionCapsRoot.SetActive(false);
             ctrl.dioramaSectionCapsRoot = sectionCapsRoot;
 
-            // --- 5B. Architectural Digest Hero PBR Furniture, Gallery Relief Art & Grounding Shadows ---
+            // --- 5B. Architectural Digest Hero PBR Furniture, Sunlit Windowsill Sculptures, Gallery Art & Wall Rating Plaque ---
             BuildHeroShowroomFurniture(
                 roomRoot.transform,
                 boxMesh, cylMesh, lampShadeMesh, sunQuadXZMesh,
-                heroSofaMesh, heroTableMesh, heroArmchairMesh, heroLampMesh, heroPlantMesh,
+                heroSofaMesh, heroTableMesh, heroArmchairMesh, heroLampMesh, heroPlantMesh, heroSunCatMesh, heroSundialMesh,
                 matRugBoucle, matFloorOak, matTrimWood, matWindowFrame, matMetalBrass, matWallArt, matWallShade, matContactShadow,
-                matHeroSofa, matHeroCoffeeTable, matHeroArmchair, matHeroFloorLamp, matHeroPlant);
+                matHeroSofa, matHeroCoffeeTable, matHeroArmchair, matHeroFloorLamp, matHeroPlant, matHeroSunCat, matHeroSundial);
+
+            // Right-Wall Architectural Walnut & Brass Buyer Daylight Rating Plaque (balances Left-Wall Wabi-Sabi relief art!)
+            BuildRightWallRatingPlaque(
+                ctrl, roomRoot.transform, boxMesh,
+                matTrimWood, matMetalBrass, matHudGlass, matHudAccentGold);
 
             // --- 5B-2. Clean 0-4m Architectural Brass Floor Depth Ruler (in open corridor between Sofa & Coffee Table!) ---
             var rulerRoot = new GameObject("FloorDepthRuler");
@@ -646,6 +657,8 @@ namespace XiangYang.Editor
             Mesh heroArmchairMesh,
             Mesh heroLampMesh,
             Mesh heroPlantMesh,
+            Mesh heroSunCatMesh,
+            Mesh heroSundialMesh,
             Material matRug,
             Material matFloorOak,
             Material matWalnut,
@@ -658,7 +671,9 @@ namespace XiangYang.Editor
             Material matHeroTable,
             Material matHeroArmchair,
             Material matHeroLamp,
-            Material matHeroPlant)
+            Material matHeroPlant,
+            Material matHeroSunCat,
+            Material matHeroSundial)
         {
             var furnRoot = new GameObject("LivingRoomFurniture");
             furnRoot.transform.SetParent(roomParent, false);
@@ -762,6 +777,84 @@ namespace XiangYang.Editor
                 new Vector3(1.77f, 1.44f, -0.56f), Quaternion.identity, new Vector3(0.085f, 0.21f, 0.085f));
             CreateMeshChild("LedgeVesselBrass", ledgeRoot.transform, cylMesh, matBrass,
                 new Vector3(1.77f, 1.40f, -0.96f), Quaternion.identity, new Vector3(0.068f, 0.13f, 0.068f));
+
+            // 10. Sunlit Bay-Windowsill Hero Props (y_sill = 0.7575m, z = 2.09m):
+            //     Left bay: Curled-up sleeping ginger cat on woven oatmeal cushion basking in golden winter sun!
+            //     Right bay: Museum brushed-brass & walnut equatorial armillary sundial!
+            var sillPropsRoot = new GameObject("WindowSillHeroProps");
+            sillPropsRoot.transform.SetParent(furnRoot.transform, false);
+            const float sillTopY = 0.7575f;
+            const float sillPropZ = 2.09f;
+
+            // Woven oatmeal cushion pad under SunCat (matches living-room boucle rug)
+            CreateMeshChild("SunCatCushionPad", sillPropsRoot.transform, cylMesh, matRug,
+                new Vector3(-0.72f, sillTopY + 0.011f, sillPropZ), Quaternion.identity, new Vector3(0.41f, 0.022f, 0.30f));
+            CreateMeshChild("Shadow_HeroSunCat", sillPropsRoot.transform, sunQuadXZMesh, matContactShadow,
+                new Vector3(-0.72f, sillTopY + 0.002f, sillPropZ), Quaternion.identity, new Vector3(0.46f, 1f, 0.34f));
+            const float sunCatScale = 0.36f;
+            float sunCatHalfH = heroSunCatMesh.bounds.extents.y * sunCatScale;
+            CreateMeshChild("Hero_SunCat", sillPropsRoot.transform, heroSunCatMesh, matHeroSunCat,
+                new Vector3(-0.72f, sillTopY + 0.020f + sunCatHalfH - 0.006f, sillPropZ),
+                Quaternion.Euler(0f, 70f, 0f), Vector3.one * sunCatScale);
+
+            // Museum Brushed-Brass Equatorial Armillary Sundial on Right Bay Sill
+            const float sundialScale = 0.31f;
+            float sundialHalfH = heroSundialMesh.bounds.extents.y * sundialScale;
+            CreateMeshChild("Hero_Sundial", sillPropsRoot.transform, heroSundialMesh, matHeroSundial,
+                new Vector3(0.72f, sillTopY + sundialHalfH - 0.002f, sillPropZ),
+                Quaternion.Euler(0f, -24f, 0f), Vector3.one * sundialScale);
+            CreateMeshChild("Shadow_HeroSundial", sillPropsRoot.transform, sunQuadXZMesh, matContactShadow,
+                new Vector3(0.72f, sillTopY + 0.002f, sillPropZ), Quaternion.identity, new Vector3(0.26f, 1f, 0.26f));
+        }
+
+        private static void BuildRightWallRatingPlaque(
+            XiangYangController ctrl,
+            Transform roomParent,
+            Mesh boxMesh,
+            Material matWalnut,
+            Material matBrass,
+            Material matGlass,
+            Material matGold)
+        {
+            // Flush architectural walnut+brass diagnostic plaque on Right Wall above the oak work desk (x_wall_inner = 1.90m)
+            // Rotated +90 deg around Y -> local -Z faces -X straight into the living room!
+            var boardRoot = new GameObject("WallDaylightRatingPlaque");
+            boardRoot.transform.SetParent(roomParent, false);
+            boardRoot.transform.localPosition = new Vector3(1.868f, 1.72f, 1.06f);
+            boardRoot.transform.localRotation = Quaternion.Euler(0f, 90f, 0f);
+            boardRoot.transform.localScale = Vector3.one;
+            ctrl.wallRatingBoardRoot = boardRoot;
+
+            CreateMeshChild("PlaqueWalnutFrame", boardRoot.transform, boxMesh, matWalnut,
+                new Vector3(0f, 0f, 0.018f), Quaternion.identity, new Vector3(1.24f, 0.76f, 0.024f));
+            CreateMeshChild("PlaqueBrassInlay", boardRoot.transform, boxMesh, matBrass,
+                new Vector3(0f, 0f, 0.010f), Quaternion.identity, new Vector3(1.18f, 0.70f, 0.018f));
+            CreateMeshChild("PlaqueObsidianFace", boardRoot.transform, boxMesh, matGlass,
+                new Vector3(0f, 0f, 0.004f), Quaternion.identity, new Vector3(1.14f, 0.66f, 0.014f));
+
+            GameObject accentBar = CreateMeshChild("PlaqueGradeAccentBar", boardRoot.transform, boxMesh, matGold,
+                new Vector3(0f, 0.305f, -0.004f), Quaternion.identity, new Vector3(1.06f, 0.020f, 0.010f));
+            ctrl.wallRatingAccentBarRenderer = accentBar.GetComponent<MeshRenderer>();
+
+            ctrl.txtBoardTitle = CreateNativeText(
+                "WallBoardTitle", boardRoot.transform, new Vector3(0f, 0.232f, -0.016f),
+                "买房采光评级 · 北京 · 正南 · 22F(无遮挡)", 36, new Vector2(1.10f, 0.088f),
+                new Color(0.90f, 0.93f, 0.97f, 1f), new Color(0.06f, 0.09f, 0.14f, 0.78f));
+
+            ctrl.txtBoardGrade = CreateNativeText(
+                "WallBoardGrade", boardRoot.transform, new Vector3(0f, 0.086f, -0.016f),
+                "★ S 级 · 黄金采光 (100分)", 60, new Vector2(1.10f, 0.146f),
+                new Color(1.00f, 0.93f, 0.62f, 1f), new Color(0.08f, 0.10f, 0.15f, 0.92f));
+
+            ctrl.txtBoardQuilt = CreateNativeText(
+                "WallBoardQuilt", boardRoot.transform, new Vector3(0f, -0.074f, -0.016f),
+                "冬至 9.0h · 最佳晒被 07:50-16:40", 38, new Vector2(1.10f, 0.112f),
+                Color.white, new Color(0.06f, 0.09f, 0.14f, 0.80f));
+
+            ctrl.txtBoardAdvice = CreateNativeText(
+                "WallBoardAdvice", boardRoot.transform, new Vector3(0f, -0.214f, -0.016f),
+                "西晒: 低 · 冬暖夏凉，沙发全天暖阳首选", 34, new Vector2(1.10f, 0.112f),
+                new Color(0.96f, 0.90f, 0.78f, 1f), new Color(0.06f, 0.09f, 0.14f, 0.80f));
         }
 
         private static Transform[] CreateSolarArcPool(Transform parent, string prefix, int count, Mesh capsuleMesh, Material mat)
@@ -925,7 +1018,11 @@ namespace XiangYang.Editor
                 ctrl.txtTimeStart,
                 ctrl.txtTimeEnd,
                 ctrl.txtDisclaimer,
-                ctrl.txtBtnSolsticeToggle
+                ctrl.txtBtnSolsticeToggle,
+                ctrl.txtBoardTitle,
+                ctrl.txtBoardGrade,
+                ctrl.txtBoardQuilt,
+                ctrl.txtBoardAdvice
             };
         }
 
@@ -1064,8 +1161,8 @@ namespace XiangYang.Editor
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.oliverluo.xiangyang");
             PlayerSettings.companyName = "OliverLuo";
             PlayerSettings.productName = "向阳";
-            PlayerSettings.bundleVersion = "2.0.0";
-            PlayerSettings.Android.bundleVersionCode = 2;
+            PlayerSettings.bundleVersion = "3.0.0";
+            PlayerSettings.Android.bundleVersionCode = 3;
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel29;
@@ -1158,8 +1255,8 @@ namespace XiangYang.Editor
                 throw new Exception($"[XiangYangSceneBuilder] Missing Hero models directory: {HeroModelsDir}");
 
             string[] objFiles = Directory.GetFiles(HeroModelsDir, "Hero_*.obj", SearchOption.TopDirectoryOnly);
-            if (objFiles.Length < 5)
-                throw new Exception($"[XiangYangSceneBuilder] Expected 5 Hero_*.obj models in {HeroModelsDir}, found {objFiles.Length}");
+            if (objFiles.Length < 7)
+                throw new Exception($"[XiangYangSceneBuilder] Expected 7 Hero_*.obj models in {HeroModelsDir}, found {objFiles.Length}");
 
             foreach (string file in objFiles)
             {
