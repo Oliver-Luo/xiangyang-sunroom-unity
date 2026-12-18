@@ -158,6 +158,8 @@ namespace XiangYang.Editor
             LoadHeroTextureSet("Plant", out Texture2D texPlantBase, out Texture2D texPlantNorm, out Texture2D texPlantMS, out Texture2D texPlantAO);
             LoadHeroTextureSet("SunCat", out Texture2D texSunCatBase, out Texture2D texSunCatNorm, out Texture2D texSunCatMS, out Texture2D texSunCatAO);
             LoadHeroTextureSet("Sundial", out Texture2D texSundialBase, out Texture2D texSundialNorm, out Texture2D texSundialMS, out Texture2D texSundialAO);
+            LoadHeroTextureSet("WorkDesk", out Texture2D texWorkDeskBase, out Texture2D texWorkDeskNorm, out Texture2D texWorkDeskMS, out Texture2D texWorkDeskAO);
+            LoadHeroTextureSet("LedgeVessels", out Texture2D texLedgeVesselsBase, out Texture2D texLedgeVesselsNorm, out Texture2D texLedgeVesselsMS, out Texture2D texLedgeVesselsAO);
 
             // 2. Procedural architectural meshes + 7 Origin-Symmetric Hero PBR Meshes
             Mesh boxMesh = XiangYangProceduralAssets.BuildChamferedBoxMesh(MeshesDir);
@@ -176,6 +178,8 @@ namespace XiangYang.Editor
             Mesh heroPlantMesh = LoadRequiredHeroMesh($"{HeroModelsDir}/Hero_Plant.obj");
             Mesh heroSunCatMesh = LoadRequiredHeroMesh($"{HeroModelsDir}/Hero_SunCat.obj");
             Mesh heroSundialMesh = LoadRequiredHeroMesh($"{HeroModelsDir}/Hero_Sundial.obj");
+            Mesh heroWorkDeskMesh = LoadRequiredHeroMesh($"{HeroModelsDir}/Hero_WorkDesk.obj");
+            Mesh heroLedgeVesselsMesh = LoadRequiredHeroMesh($"{HeroModelsDir}/Hero_LedgeVessels.obj");
 
             // 3. Shared Material Library: EXACTLY 32 .mat assets (<= 32 hard budget, 0 custom HLSL!)
             // Architectural Shell & Dynamic Room Mood (1..10)
@@ -198,6 +202,8 @@ namespace XiangYang.Editor
             Material matHeroPlant = BuildLitPbrMaterial("MatHeroPlant", Color.white, texPlantBase, texPlantNorm, 1.0f, texPlantMS, texPlantAO, 1.0f, 1.0f, 0.85f, new Color(0.010f, 0.014f, 0.008f, 1f)); // 15
             Material matHeroSunCat = BuildLitPbrMaterial("MatHeroSunCat", Color.white, texSunCatBase, texSunCatNorm, 1.0f, texSunCatMS, texSunCatAO, 1.0f, 1.0f, 0.85f, new Color(0.042f, 0.028f, 0.016f, 1f)); // 16
             Material matHeroSundial = BuildLitPbrMaterial("MatHeroSundial", Color.white, texSundialBase, texSundialNorm, 1.0f, texSundialMS, texSundialAO, 1.0f, 1.0f, 0.85f, new Color(0.045f, 0.034f, 0.015f, 1f)); // 17
+            Material matHeroWorkDesk = BuildLitPbrMaterial("MatHeroWorkDesk", Color.white, texWorkDeskBase, texWorkDeskNorm, 1.0f, texWorkDeskMS, texWorkDeskAO, 1.0f, 1.0f, 0.85f, new Color(0.026f, 0.022f, 0.016f, 1f)); // 35
+            Material matHeroLedgeVessels = BuildLitPbrMaterial("MatHeroLedgeVessels", Color.white, texLedgeVesselsBase, texLedgeVesselsNorm, 1.0f, texLedgeVesselsMS, texLedgeVesselsAO, 1.0f, 1.0f, 0.85f, new Color(0.028f, 0.024f, 0.018f, 1f)); // 36
             Material matContactShadow = BuildTransparentUnlitMaterial("MatContactShadow", Color.white, texContactShadow, 3002, CullMode.Off); // 18
 
             // Exterior High-Rise Context & 4 Photorealistic Skies (17..21)
@@ -478,9 +484,9 @@ namespace XiangYang.Editor
             BuildHeroShowroomFurniture(
                 roomRoot.transform,
                 boxMesh, cylMesh, lampShadeMesh, sunQuadXZMesh,
-                heroSofaMesh, heroTableMesh, heroArmchairMesh, heroLampMesh, heroPlantMesh, heroSunCatMesh, heroSundialMesh,
+                heroSofaMesh, heroTableMesh, heroArmchairMesh, heroLampMesh, heroPlantMesh, heroSunCatMesh, heroSundialMesh, heroWorkDeskMesh, heroLedgeVesselsMesh,
                 matRugBoucle, matFloorOak, matTrimWood, matWindowFrame, matMetalBrass, matWallArt, matWallShade, matContactShadow,
-                matHeroSofa, matHeroCoffeeTable, matHeroArmchair, matHeroFloorLamp, matHeroPlant, matHeroSunCat, matHeroSundial);
+                matHeroSofa, matHeroCoffeeTable, matHeroArmchair, matHeroFloorLamp, matHeroPlant, matHeroSunCat, matHeroSundial, matHeroWorkDesk, matHeroLedgeVessels);
 
             // Right-Wall Architectural Walnut & Brass Buyer Daylight Rating Plaque (balances Left-Wall Wabi-Sabi relief art!)
             BuildRightWallRatingPlaque(
@@ -659,6 +665,8 @@ namespace XiangYang.Editor
             Mesh heroPlantMesh,
             Mesh heroSunCatMesh,
             Mesh heroSundialMesh,
+            Mesh heroWorkDeskMesh,
+            Mesh heroLedgeVesselsMesh,
             Material matRug,
             Material matFloorOak,
             Material matWalnut,
@@ -673,7 +681,9 @@ namespace XiangYang.Editor
             Material matHeroLamp,
             Material matHeroPlant,
             Material matHeroSunCat,
-            Material matHeroSundial)
+            Material matHeroSundial,
+            Material matHeroWorkDesk,
+            Material matHeroLedgeVessels)
         {
             var furnRoot = new GameObject("LivingRoomFurniture");
             furnRoot.transform.SetParent(roomParent, false);
@@ -722,41 +732,14 @@ namespace XiangYang.Editor
             CreateMeshChild("Shadow_HeroArmchair", furnRoot.transform, sunQuadXZMesh, matContactShadow,
                 new Vector3(0.76f, 0.010f, 0.94f), Quaternion.identity, new Vector3(0.80f, 1f, 0.80f));
 
-            // 7. Upgraded Minimalist Architectural Oak & Dark-Bronze Work Desk (against right wall, top flush y = 0.75m)
+            // 7. Hero Sculpted Scandinavian White-Oak & Dark-Bronze Work Desk with Laptop, Mug & Brass Lamp (16,360 tris, replaces 14 primitives!)
+            //    Total height 1.178m (tabletop y ~ 0.737m, 16cm clearance below WallDaylightRatingPlaque bottom at y = 1.34m)
             var deskRoot = new GameObject("WorkDeskGroup");
             deskRoot.transform.SetParent(furnRoot.transform, false);
-            CreateMeshChild("DeskTopOak", deskRoot.transform, boxMesh, matFloorOak,
-                new Vector3(1.50f, 0.732f, 1.02f), Quaternion.identity, new Vector3(0.62f, 0.036f, 1.32f));
-            CreateMeshChild("DeskBevelApron", deskRoot.transform, boxMesh, matWalnut,
-                new Vector3(1.50f, 0.713f, 1.02f), Quaternion.identity, new Vector3(0.60f, 0.012f, 1.29f));
-            CreateMeshChild("DeskUnderFrame", deskRoot.transform, boxMesh, matBronze,
-                new Vector3(1.50f, 0.702f, 1.02f), Quaternion.identity, new Vector3(0.56f, 0.016f, 1.24f));
-            float[] dkX = { 1.24f, 1.76f };
-            float[] dkZ = { 0.42f, 1.62f };
-            for (int ix = 0; ix < 2; ++ix)
-                for (int iz = 0; iz < 2; ++iz)
-                    CreateMeshChild($"DeskLeg_{ix}_{iz}", deskRoot.transform, cylMesh, matBronze,
-                        new Vector3(dkX[ix], 0.352f, dkZ[iz]), Quaternion.identity, new Vector3(0.028f, 0.704f, 0.028f));
-            // Side metal leg stretchers for crisp architectural rigidity
-            CreateMeshChild("DeskStretcherS", deskRoot.transform, boxMesh, matBronze,
-                new Vector3(1.50f, 0.16f, 1.62f), Quaternion.identity, new Vector3(0.52f, 0.016f, 0.016f));
-            CreateMeshChild("DeskStretcherN", deskRoot.transform, boxMesh, matBronze,
-                new Vector3(1.50f, 0.16f, 0.42f), Quaternion.identity, new Vector3(0.52f, 0.016f, 0.016f));
-            // Sleek anodized dark-bronze laptop with inset display panel + brushed brass desk lamp with metallic collar ring
-            CreateMeshChild("LaptopBase", deskRoot.transform, boxMesh, matBronze,
-                new Vector3(1.48f, 0.758f, 1.02f), Quaternion.identity, new Vector3(0.24f, 0.012f, 0.34f));
-            CreateMeshChild("LaptopScreen", deskRoot.transform, boxMesh, matBronze,
-                new Vector3(1.61f, 0.865f, 1.02f), Quaternion.Euler(0f, 0f, -15f), new Vector3(0.010f, 0.22f, 0.34f));
-            CreateMeshChild("LaptopScreenDisplay", deskRoot.transform, boxMesh, matWallShade,
-                new Vector3(1.603f, 0.867f, 1.02f), Quaternion.Euler(0f, 0f, -15f), new Vector3(0.004f, 0.194f, 0.312f));
-            CreateMeshChild("DeskLampBase", deskRoot.transform, cylMesh, matBrass,
-                new Vector3(1.60f, 0.758f, 1.48f), Quaternion.identity, new Vector3(0.11f, 0.014f, 0.11f));
-            CreateMeshChild("DeskLampCollar", deskRoot.transform, cylMesh, matBronze,
-                new Vector3(1.60f, 0.770f, 1.48f), Quaternion.identity, new Vector3(0.056f, 0.012f, 0.056f));
-            CreateMeshChild("DeskLampStem", deskRoot.transform, cylMesh, matBrass,
-                new Vector3(1.60f, 0.90f, 1.48f), Quaternion.identity, new Vector3(0.016f, 0.28f, 0.016f));
-            CreateMeshChild("DeskLampHead", deskRoot.transform, lampShadeMesh, matBrass,
-                new Vector3(1.53f, 1.04f, 1.48f), Quaternion.Euler(0f, 0f, 24f), new Vector3(0.16f, 0.10f, 0.16f));
+            const float deskScale = 1.28f;
+            float deskHalfH = heroWorkDeskMesh.bounds.extents.y * deskScale;
+            CreateMeshChild("Hero_WorkDesk", deskRoot.transform, heroWorkDeskMesh, matHeroWorkDesk,
+                new Vector3(1.50f, deskHalfH, 1.02f), Quaternion.Euler(0f, 180f, 0f), Vector3.one * deskScale);
             CreateMeshChild("Shadow_WorkDesk", deskRoot.transform, sunQuadXZMesh, matContactShadow,
                 new Vector3(1.50f, 0.005f, 1.02f), Quaternion.identity, new Vector3(0.80f, 1f, 1.48f));
 
@@ -768,15 +751,15 @@ namespace XiangYang.Editor
             CreateMeshChild("WallArtReliefCanvas", artRoot.transform, boxMesh, matWallArt,
                 new Vector3(-1.864f, 1.66f, 0.44f), Quaternion.identity, new Vector3(0.014f, 0.90f, 0.90f));
 
-            // 9. Minimalist Floating Walnut Architectural Ledge on Back-Right Wall (clean showroom styling)
+            // 9. Minimalist Floating Walnut Architectural Ledge with Hero Wabi-Sabi Ceramic & Brass Vessels on Travertine Tray (19,758 tris)
             var ledgeRoot = new GameObject("FloatingWallLedge");
             ledgeRoot.transform.SetParent(furnRoot.transform, false);
             CreateMeshChild("WalnutLedgePlank", ledgeRoot.transform, boxMesh, matWalnut,
                 new Vector3(1.78f, 1.32f, -0.78f), Quaternion.identity, new Vector3(0.22f, 0.032f, 1.12f));
-            CreateMeshChild("LedgeVesselBronze", ledgeRoot.transform, cylMesh, matBronze,
-                new Vector3(1.77f, 1.44f, -0.56f), Quaternion.identity, new Vector3(0.085f, 0.21f, 0.085f));
-            CreateMeshChild("LedgeVesselBrass", ledgeRoot.transform, cylMesh, matBrass,
-                new Vector3(1.77f, 1.40f, -0.96f), Quaternion.identity, new Vector3(0.068f, 0.13f, 0.068f));
+            const float vesselsScale = 0.33f;
+            float vesselsHalfH = heroLedgeVesselsMesh.bounds.extents.y * vesselsScale;
+            CreateMeshChild("Hero_LedgeVessels", ledgeRoot.transform, heroLedgeVesselsMesh, matHeroLedgeVessels,
+                new Vector3(1.775f, 1.336f + vesselsHalfH - 0.002f, -0.78f), Quaternion.Euler(0f, 180f, 0f), Vector3.one * vesselsScale);
 
             // 10. Sunlit Bay-Windowsill Hero Props (y_sill = 0.7575m, z = 2.09m):
             //     Left bay: Curled-up sleeping ginger cat on woven oatmeal cushion basking in golden winter sun!
@@ -1161,8 +1144,8 @@ namespace XiangYang.Editor
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.oliverluo.xiangyang");
             PlayerSettings.companyName = "OliverLuo";
             PlayerSettings.productName = "向阳";
-            PlayerSettings.bundleVersion = "3.0.0";
-            PlayerSettings.Android.bundleVersionCode = 3;
+            PlayerSettings.bundleVersion = "4.0.0";
+            PlayerSettings.Android.bundleVersionCode = 4;
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel29;

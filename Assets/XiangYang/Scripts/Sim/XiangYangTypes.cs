@@ -75,7 +75,7 @@ namespace XiangYang.Sim
         public const float FloorDepthRulerMaxMeters = 4.0f;
 
         // Fixed procedural mesh & Transform pool budgets (0 runtime Instantiate, 0 B GC during scrub)
-        public const int MaxSharedMaterials = 34;
+        public const int MaxSharedMaterials = 36;
         public const int SunPatchQuadCapacity = 32; // 128 vertices, 64 triangles (kept for analytic telemetry compatibility)
         public const int SunBeamQuadCapacity = 16;  // 64 vertices, 32 triangles
         public const int SunSlabPoolCapacity = 24;  // 100% Transform-driven pre-baked unit sun patch slabs (3-pane mullion shadows!)
