@@ -129,6 +129,10 @@ namespace XiangYang.Editor
 
             Texture2D texWallBase = LoadRequiredTexture($"{ArchTexturesDir}/Arch_WallPlaster_BaseMap.png");
             Texture2D texWallNorm = LoadRequiredTexture($"{ArchTexturesDir}/Arch_WallPlaster_Normal.png");
+            Texture2D texWallMS = LoadRequiredTexture($"{ArchTexturesDir}/Arch_WallPlaster_MetallicSmoothness.png");
+
+            Texture2D texCurtainBase = LoadRequiredTexture($"{ArchTexturesDir}/Arch_SheerLinen_BaseMap.png");
+            Texture2D texCurtainNorm = LoadRequiredTexture($"{ArchTexturesDir}/Arch_SheerLinen_Normal.png");
 
             Texture2D texArtBase = LoadRequiredTexture($"{ArchTexturesDir}/Arch_WallArt_BaseMap.png");
             Texture2D texArtNorm = LoadRequiredTexture($"{ArchTexturesDir}/Arch_WallArt_Normal.png");
@@ -183,27 +187,27 @@ namespace XiangYang.Editor
 
             // 3. Shared Material Library: EXACTLY 32 .mat assets (<= 32 hard budget, 0 custom HLSL!)
             // Architectural Shell & Dynamic Room Mood (1..10)
-            Material matFloorOak = BuildLitPbrMaterial("MatFloorOak", Color.white, texFloorOakBase, texFloorOakNorm, 0.90f, texFloorOakMS, null, 0.0f, 1.0f, 0.85f, new Color(0.035f, 0.028f, 0.018f, 1f)); // 1
-            Material matWallSunlit = BuildLitPbrMaterial("MatWallSunlit", Hex("#FCF6EB"), texWallBase, texWallNorm, 0.65f, null, null, 0.0f, 0.16f, 0.85f, new Color(0.078f, 0.068f, 0.048f, 1f)); // 2
-            Material matWallSunset = BuildLitPbrMaterial("MatWallSunset", Hex("#F5CFA3"), texWallBase, texWallNorm, 0.65f, null, null, 0.0f, 0.16f, 0.85f, new Color(0.115f, 0.064f, 0.028f, 1f)); // 3
-            Material matWallShade = BuildLitPbrMaterial("MatWallShade", Hex("#A4B2C4"), texWallBase, texWallNorm, 0.65f, null, null, 0.0f, 0.14f, 0.85f, new Color(0.010f, 0.016f, 0.026f, 1f)); // 4
-            Material matRugBoucle = BuildLitPbrMaterial("MatRugBoucle", Color.white, texRugBase, texRugNorm, 1.05f, texRugMS, null, 0.0f, 1.0f, 0.85f, new Color(0.030f, 0.028f, 0.024f, 1f)); // 5
+            Material matFloorOak = BuildLitPbrMaterial("MatFloorOak", Color.white, texFloorOakBase, texFloorOakNorm, 1.05f, texFloorOakMS, null, 0.0f, 1.0f, 0.90f, new Color(0.028f, 0.022f, 0.014f, 1f)); // 1
+            Material matWallSunlit = BuildLitPbrMaterial("MatWallSunlit", Hex("#F5EFE4"), texWallBase, texWallNorm, 0.65f, texWallMS, null, 0.0f, 1.0f, 0.90f, new Color(0.064f, 0.055f, 0.040f, 1f)); // 2
+            Material matWallSunset = BuildLitPbrMaterial("MatWallSunset", Hex("#F0C596"), texWallBase, texWallNorm, 0.65f, texWallMS, null, 0.0f, 1.0f, 0.90f, new Color(0.105f, 0.056f, 0.024f, 1f)); // 3
+            Material matWallShade = BuildLitPbrMaterial("MatWallShade", Hex("#94A5BC"), texWallBase, texWallNorm, 0.65f, texWallMS, null, 0.0f, 0.90f, 0.90f, new Color(0.008f, 0.014f, 0.024f, 1f)); // 4
+            Material matRugBoucle = BuildLitPbrMaterial("MatRugBoucle", Color.white, texRugBase, texRugNorm, 1.15f, texRugMS, null, 0.0f, 1.0f, 0.90f, new Color(0.026f, 0.024f, 0.020f, 1f)); // 5
             Material matWallArt = BuildLitPbrMaterial("MatWallArt", Color.white, texArtBase, texArtNorm, 1.35f, null, null, 0.0f, 0.14f, 0.85f, new Color(0.030f, 0.025f, 0.020f, 1f)); // 6
-            Material matTrimWood = BuildLitPbrMaterial("MatTrimWood", Hex("#7A5236"), null, texFloorOakNorm, 0.35f, null, null, 0.02f, 0.42f, 0.85f, new Color(0.020f, 0.014f, 0.008f, 1f)); // 7
+            Material matTrimWood = BuildLitPbrMaterial("MatTrimWood", Hex("#7A5236"), null, texFloorOakNorm, 0.45f, null, null, 0.02f, 0.42f, 0.85f, new Color(0.020f, 0.014f, 0.008f, 1f)); // 7
             Material matWindowFrame = BuildLitMaterial("MatWindowFrame", Hex("#242930"), 0.44f, 0.64f, Color.black); // 8
-            Material matSheerCurtain = BuildTransparentLitMaterial("MatSheerCurtain", new Color(0.98f, 0.96f, 0.91f, 0.74f), 0.0f, 0.12f, new Color(0.11f, 0.10f, 0.085f, 1f), 2996, CullMode.Off); // 9
+            Material matSheerCurtain = BuildTransparentLitMaterial("MatSheerCurtain", new Color(0.99f, 0.97f, 0.93f, 0.92f), 0.0f, 0.14f, new Color(0.095f, 0.086f, 0.072f, 1f), 2996, CullMode.Off, texCurtainBase, texCurtainNorm, 0.70f); // 9
             Material matMetalBrass = BuildLitMaterial("MatMetalBrass", Hex("#D4AE60"), 0.84f, 0.78f, new Color(0.05f, 0.035f, 0.012f, 1f)); // 10
 
-            // 7 Hero PBR Furniture & Windowsill Materials + Soft Contact / Moving Floor Shadow (11..18)
-            Material matHeroSofa = BuildLitPbrMaterial("MatHeroSofa", Color.white, texSofaBase, texSofaNorm, 1.0f, texSofaMS, texSofaAO, 1.0f, 1.0f, 0.85f, new Color(0.030f, 0.026f, 0.020f, 1f)); // 11
-            Material matHeroCoffeeTable = BuildLitPbrMaterial("MatHeroCoffeeTable", Color.white, texTableBase, texTableNorm, 1.0f, texTableMS, texTableAO, 1.0f, 1.0f, 0.85f, new Color(0.020f, 0.016f, 0.010f, 1f)); // 12
-            Material matHeroArmchair = BuildLitPbrMaterial("MatHeroArmchair", Color.white, texChairBase, texChairNorm, 1.0f, texChairMS, texChairAO, 1.0f, 1.0f, 0.85f, new Color(0.026f, 0.022f, 0.016f, 1f)); // 13
-            Material matHeroFloorLamp = BuildLitPbrMaterial("MatHeroFloorLamp", Color.white, texLampBase, texLampNorm, 1.0f, texLampMS, texLampAO, 1.0f, 1.0f, 0.85f, new Color(0.035f, 0.028f, 0.018f, 1f)); // 14
-            Material matHeroPlant = BuildLitPbrMaterial("MatHeroPlant", Color.white, texPlantBase, texPlantNorm, 1.0f, texPlantMS, texPlantAO, 1.0f, 1.0f, 0.85f, new Color(0.010f, 0.014f, 0.008f, 1f)); // 15
-            Material matHeroSunCat = BuildLitPbrMaterial("MatHeroSunCat", Color.white, texSunCatBase, texSunCatNorm, 1.0f, texSunCatMS, texSunCatAO, 1.0f, 1.0f, 0.85f, new Color(0.042f, 0.028f, 0.016f, 1f)); // 16
-            Material matHeroSundial = BuildLitPbrMaterial("MatHeroSundial", Color.white, texSundialBase, texSundialNorm, 1.0f, texSundialMS, texSundialAO, 1.0f, 1.0f, 0.85f, new Color(0.045f, 0.034f, 0.015f, 1f)); // 17
-            Material matHeroWorkDesk = BuildLitPbrMaterial("MatHeroWorkDesk", Color.white, texWorkDeskBase, texWorkDeskNorm, 1.0f, texWorkDeskMS, texWorkDeskAO, 1.0f, 1.0f, 0.85f, new Color(0.026f, 0.022f, 0.016f, 1f)); // 35
-            Material matHeroLedgeVessels = BuildLitPbrMaterial("MatHeroLedgeVessels", Color.white, texLedgeVesselsBase, texLedgeVesselsNorm, 1.0f, texLedgeVesselsMS, texLedgeVesselsAO, 1.0f, 1.0f, 0.85f, new Color(0.028f, 0.024f, 0.018f, 1f)); // 36
+            // 9 Hero PBR Furniture & Windowsill Materials + Soft Contact / Moving Floor Shadow (11..18, 35..36)
+            Material matHeroSofa = BuildLitPbrMaterial("MatHeroSofa", Color.white, texSofaBase, texSofaNorm, 1.15f, texSofaMS, texSofaAO, 1.0f, 1.0f, 0.95f, new Color(0.028f, 0.024f, 0.018f, 1f)); // 11
+            Material matHeroCoffeeTable = BuildLitPbrMaterial("MatHeroCoffeeTable", Color.white, texTableBase, texTableNorm, 1.15f, texTableMS, texTableAO, 1.0f, 1.0f, 0.95f, new Color(0.018f, 0.014f, 0.009f, 1f)); // 12
+            Material matHeroArmchair = BuildLitPbrMaterial("MatHeroArmchair", Color.white, texChairBase, texChairNorm, 1.15f, texChairMS, texChairAO, 1.0f, 1.0f, 0.95f, new Color(0.024f, 0.020f, 0.014f, 1f)); // 13
+            Material matHeroFloorLamp = BuildLitPbrMaterial("MatHeroFloorLamp", Color.white, texLampBase, texLampNorm, 1.15f, texLampMS, texLampAO, 1.0f, 1.0f, 0.95f, new Color(0.032f, 0.026f, 0.016f, 1f)); // 14
+            Material matHeroPlant = BuildLitPbrMaterial("MatHeroPlant", Color.white, texPlantBase, texPlantNorm, 1.15f, texPlantMS, texPlantAO, 1.0f, 1.0f, 0.95f, new Color(0.010f, 0.014f, 0.008f, 1f)); // 15
+            Material matHeroSunCat = BuildLitPbrMaterial("MatHeroSunCat", Color.white, texSunCatBase, texSunCatNorm, 1.15f, texSunCatMS, texSunCatAO, 1.0f, 1.0f, 0.95f, new Color(0.038f, 0.026f, 0.014f, 1f)); // 16
+            Material matHeroSundial = BuildLitPbrMaterial("MatHeroSundial", Color.white, texSundialBase, texSundialNorm, 1.15f, texSundialMS, texSundialAO, 1.0f, 1.0f, 0.95f, new Color(0.042f, 0.032f, 0.014f, 1f)); // 17
+            Material matHeroWorkDesk = BuildLitPbrMaterial("MatHeroWorkDesk", Color.white, texWorkDeskBase, texWorkDeskNorm, 1.15f, texWorkDeskMS, texWorkDeskAO, 1.0f, 1.0f, 0.95f, new Color(0.024f, 0.020f, 0.014f, 1f)); // 35
+            Material matHeroLedgeVessels = BuildLitPbrMaterial("MatHeroLedgeVessels", Color.white, texLedgeVesselsBase, texLedgeVesselsNorm, 1.15f, texLedgeVesselsMS, texLedgeVesselsAO, 1.0f, 1.0f, 0.95f, new Color(0.026f, 0.022f, 0.016f, 1f)); // 36
             Material matContactShadow = BuildTransparentUnlitMaterial("MatContactShadow", Color.white, texContactShadow, 3002, CullMode.Off); // 18
 
             // Exterior High-Rise Context & 4 Photorealistic Skies (17..21)
@@ -215,10 +219,10 @@ namespace XiangYang.Editor
 
             // Luminous Sunlight Patches, Atmospheric Tyndall Beams, Sun Orb & Solar Path Arcs (22..28)
             // CullMode.Back avoids double-alpha overdraw because SunQuadXZ and SunBeamRibbon already include dual opposite-wound faces!
-            Material matSunPatchGold = BuildTransparentUnlitMaterial("MatSunPatchGold", new Color(1.00f, 0.960f, 0.820f, 0.48f), texSunPatchSoft, 3001, CullMode.Back); // 22 (0.42-0.52 target)
-            Material matSunPatchSunset = BuildTransparentUnlitMaterial("MatSunPatchSunset", new Color(1.00f, 0.720f, 0.360f, 0.56f), texSunPatchSoft, 3001, CullMode.Back); // 23 (0.52-0.62 target)
-            Material matSunBeamShaft = BuildTransparentUnlitMaterial("MatSunBeamShaft", new Color(1.00f, 0.945f, 0.770f, 0.09f), texSunBeamFade, 3003, CullMode.Back); // 24 (0.07-0.11 target)
-            Material matSunBeamSunset = BuildTransparentUnlitMaterial("MatSunBeamSunset", new Color(1.00f, 0.670f, 0.320f, 0.15f), texSunBeamFade, 3003, CullMode.Back); // 25 (0.13-0.17 target)
+            Material matSunPatchGold = BuildTransparentUnlitMaterial("MatSunPatchGold", new Color(1.00f, 0.930f, 0.720f, 0.24f), texSunPatchSoft, 3001, CullMode.Back); // 22 (soft warm bounce, never cutout)
+            Material matSunPatchSunset = BuildTransparentUnlitMaterial("MatSunPatchSunset", new Color(1.00f, 0.695f, 0.335f, 0.32f), texSunPatchSoft, 3001, CullMode.Back); // 23
+            Material matSunBeamShaft = BuildTransparentUnlitMaterial("MatSunBeamShaft", new Color(1.00f, 0.940f, 0.745f, 0.125f), texSunBeamFade, 3003, CullMode.Back); // 24
+            Material matSunBeamSunset = BuildTransparentUnlitMaterial("MatSunBeamSunset", new Color(1.00f, 0.675f, 0.315f, 0.175f), texSunBeamFade, 3003, CullMode.Back); // 25 (0.13-0.17 target)
             Material matSunOrbCore = BuildOpaqueUnlitMaterial("MatSunOrbCore", Hex("#FFF8D6")); // 26
             Material matSunOrbHalo = BuildTransparentUnlitMaterial("MatSunOrbHalo", new Color(1.00f, 0.86f, 0.40f, 0.32f), null, 3000, CullMode.Back); // 27
             Material matSolarArcWinter = BuildOpaqueUnlitMaterial("MatSolarArcWinter", Hex("#FF9428")); // 28
@@ -342,6 +346,13 @@ namespace XiangYang.Editor
                 new Vector3(1.89f, 0.0475f, 0f), Quaternion.identity, new Vector3(0.022f, 0.095f, 4.44f));
             CreateMeshChild("BaseboardFront", shellRoot.transform, boxMesh, matTrimWood,
                 new Vector3(0f, 0.0475f, 2.19f), Quaternion.identity, new Vector3(3.84f, 0.095f, 0.022f));
+            // Soft architectural floor-to-wall contact AO ribbons strictly inside room interior bounds (0 new materials!)
+            CreateMeshChild("FloorWallAO_Left", shellRoot.transform, sunQuadXZMesh, matContactShadow,
+                new Vector3(-1.72f, 0.003f, 0f), Quaternion.identity, new Vector3(0.34f, 1f, 4.30f));
+            CreateMeshChild("FloorWallAO_Right", shellRoot.transform, sunQuadXZMesh, matContactShadow,
+                new Vector3(1.72f, 0.003f, 0f), Quaternion.identity, new Vector3(0.34f, 1f, 4.30f));
+            CreateMeshChild("FloorWallAO_Front", shellRoot.transform, sunQuadXZMesh, matContactShadow,
+                new Vector3(0f, 0.003f, 2.02f), Quaternion.identity, new Vector3(3.76f, 1f, 0.34f));
 
             // Front panoramic window wall at z = +2.20m (exact 2.20m W x 1.60m H clear aperture, sill 0.75m, lintel 2.35m)
             GameObject frontLeft = CreateMeshChild("FrontWallLeft", shellRoot.transform, boxMesh, matWallSunlit,
@@ -399,13 +410,21 @@ namespace XiangYang.Editor
                 new Vector3(0f, 1.44f, -2.30f), Quaternion.identity, new Vector3(4.28f, 3.00f, 0.20f));
             CreateMeshChild("BaseboardBack", ceilingBackRoot.transform, boxMesh, matTrimWood,
                 new Vector3(0f, 0.0475f, -2.19f), Quaternion.identity, new Vector3(3.84f, 0.095f, 0.022f));
-            // Subtle architectural recessed ceiling shadow-gap reveal trim around perimeter
-            CreateMeshChild("CeilingRevealLeft", ceilingBackRoot.transform, boxMesh, matWindowFrame,
-                new Vector3(-1.892f, 2.752f, 0f), Quaternion.identity, new Vector3(0.016f, 0.024f, 4.44f));
-            CreateMeshChild("CeilingRevealRight", ceilingBackRoot.transform, boxMesh, matWindowFrame,
-                new Vector3(1.892f, 2.752f, 0f), Quaternion.identity, new Vector3(0.016f, 0.024f, 4.44f));
-            CreateMeshChild("CeilingRevealFront", ceilingBackRoot.transform, boxMesh, matWindowFrame,
-                new Vector3(0f, 2.752f, 2.192f), Quaternion.identity, new Vector3(3.84f, 0.024f, 0.016f));
+            CreateMeshChild("FloorWallAO_Back", ceilingBackRoot.transform, sunQuadXZMesh, matContactShadow,
+                new Vector3(0f, 0.003f, -2.02f), Quaternion.identity, new Vector3(3.76f, 1f, 0.34f));
+            // Warm architectural recessed ceiling walnut shadow molding + soft ceiling perimeter AO (under CeilingSlab y = 2.76m!)
+            CreateMeshChild("CeilingRevealLeft", ceilingBackRoot.transform, boxMesh, matTrimWood,
+                new Vector3(-1.892f, 2.752f, 0f), Quaternion.identity, new Vector3(0.016f, 0.020f, 4.44f));
+            CreateMeshChild("CeilingRevealRight", ceilingBackRoot.transform, boxMesh, matTrimWood,
+                new Vector3(1.892f, 2.752f, 0f), Quaternion.identity, new Vector3(0.016f, 0.020f, 4.44f));
+            CreateMeshChild("CeilingRevealFront", ceilingBackRoot.transform, boxMesh, matTrimWood,
+                new Vector3(0f, 2.752f, 2.192f), Quaternion.identity, new Vector3(3.84f, 0.020f, 0.016f));
+            CreateMeshChild("CeilingAO_Left", ceilingBackRoot.transform, sunQuadXZMesh, matContactShadow,
+                new Vector3(-1.72f, 2.754f, 0f), Quaternion.identity, new Vector3(0.34f, 1f, 4.30f));
+            CreateMeshChild("CeilingAO_Right", ceilingBackRoot.transform, sunQuadXZMesh, matContactShadow,
+                new Vector3(1.72f, 2.754f, 0f), Quaternion.identity, new Vector3(0.34f, 1f, 4.30f));
+            CreateMeshChild("CeilingAO_Front", ceilingBackRoot.transform, sunQuadXZMesh, matContactShadow,
+                new Vector3(0f, 2.754f, 2.02f), Quaternion.identity, new Vector3(3.76f, 1f, 0.34f));
             ctrl.ceilingAndBackWallRoot = ceilingBackRoot;
 
             ctrl.wallLeftRenderer = wallLeft.GetComponent<MeshRenderer>();
@@ -698,7 +717,7 @@ namespace XiangYang.Editor
             CreateMeshChild("Hero_Sofa", furnRoot.transform, heroSofaMesh, matHeroSofa,
                 new Vector3(-1.33f, sofaHalfH, 0.44f), Quaternion.identity, Vector3.one * sofaScale);
             CreateMeshChild("Shadow_HeroSofa", furnRoot.transform, sunQuadXZMesh, matContactShadow,
-                new Vector3(-1.33f, 0.010f, 0.44f), Quaternion.identity, new Vector3(1.06f, 1f, 2.16f));
+                new Vector3(-1.33f, 0.010f, 0.44f), Quaternion.identity, new Vector3(1.16f, 1f, 2.24f));
 
             // 3. Hero White Oak Coffee Table with Teapot & Hardcover Book (feet flush at y = 0.000m, tabletop y ~ 0.40m)
             const float tableScale = 1.08f;
@@ -706,7 +725,7 @@ namespace XiangYang.Editor
             CreateMeshChild("Hero_CoffeeTable", furnRoot.transform, heroTableMesh, matHeroTable,
                 new Vector3(-0.22f, tableHalfH, 0.56f), Quaternion.identity, Vector3.one * tableScale);
             CreateMeshChild("Shadow_HeroCoffeeTable", furnRoot.transform, sunQuadXZMesh, matContactShadow,
-                new Vector3(-0.22f, 0.010f, 0.56f), Quaternion.identity, new Vector3(0.84f, 1f, 1.24f));
+                new Vector3(-0.22f, 0.010f, 0.56f), Quaternion.identity, new Vector3(0.94f, 1f, 1.32f));
 
             // 4. Hero Sculptural Brushed-Brass & Pleated Dome Floor Lamp (back-left corner arcing gracefully over sofa!)
             const float lampScale = 1.74f;
@@ -730,7 +749,7 @@ namespace XiangYang.Editor
             CreateMeshChild("Hero_Armchair", furnRoot.transform, heroArmchairMesh, matHeroArmchair,
                 new Vector3(0.76f, chairHalfH, 0.94f), Quaternion.Euler(0f, 146f, 0f), Vector3.one * chairScale);
             CreateMeshChild("Shadow_HeroArmchair", furnRoot.transform, sunQuadXZMesh, matContactShadow,
-                new Vector3(0.76f, 0.010f, 0.94f), Quaternion.identity, new Vector3(0.80f, 1f, 0.80f));
+                new Vector3(0.76f, 0.010f, 0.94f), Quaternion.identity, new Vector3(0.92f, 1f, 0.92f));
 
             // 7. Hero Sculpted Scandinavian White-Oak & Dark-Bronze Work Desk with Laptop, Mug & Brass Lamp (16,360 tris, replaces 14 primitives!)
             //    Total height 1.178m (tabletop y ~ 0.737m, 16cm clearance below WallDaylightRatingPlaque bottom at y = 1.34m)
@@ -741,7 +760,7 @@ namespace XiangYang.Editor
             CreateMeshChild("Hero_WorkDesk", deskRoot.transform, heroWorkDeskMesh, matHeroWorkDesk,
                 new Vector3(1.50f, deskHalfH, 1.02f), Quaternion.Euler(0f, 180f, 0f), Vector3.one * deskScale);
             CreateMeshChild("Shadow_WorkDesk", deskRoot.transform, sunQuadXZMesh, matContactShadow,
-                new Vector3(1.50f, 0.005f, 1.02f), Quaternion.identity, new Vector3(0.80f, 1f, 1.48f));
+                new Vector3(1.50f, 0.005f, 1.02f), Quaternion.identity, new Vector3(0.94f, 1f, 1.62f));
 
             // 8. Large Walnut-Framed Wabi-Sabi Plaster Relief Gallery Painting centered above Hero_Sofa on Left Wall
             var artRoot = new GameObject("GalleryReliefArtwork");
@@ -803,7 +822,7 @@ namespace XiangYang.Editor
             // Rotated +90 deg around Y -> local -Z faces -X straight into the living room!
             var boardRoot = new GameObject("WallDaylightRatingPlaque");
             boardRoot.transform.SetParent(roomParent, false);
-            boardRoot.transform.localPosition = new Vector3(1.868f, 1.72f, 1.06f);
+            boardRoot.transform.localPosition = new Vector3(1.868f, 1.72f, 1.48f);
             boardRoot.transform.localRotation = Quaternion.Euler(0f, 90f, 0f);
             boardRoot.transform.localScale = Vector3.one;
             ctrl.wallRatingBoardRoot = boardRoot;
@@ -1281,10 +1300,12 @@ namespace XiangYang.Editor
                     bool isAO = fname.EndsWith("_AO.png", StringComparison.OrdinalIgnoreCase);
                     bool isSoftFx = fname.Equals("SunPatchSoft.png", StringComparison.OrdinalIgnoreCase)
                         || fname.Equals("SunBeamFade.png", StringComparison.OrdinalIgnoreCase)
-                        || fname.Equals("ContactShadowSoft.png", StringComparison.OrdinalIgnoreCase);
+                        || fname.Equals("ContactShadowSoft.png", StringComparison.OrdinalIgnoreCase)
+                        || fname.Equals("Arch_SheerLinen_BaseMap.png", StringComparison.OrdinalIgnoreCase);
                     bool repeatWrap = fname.StartsWith("Arch_FloorOak", StringComparison.OrdinalIgnoreCase)
                         || fname.StartsWith("Arch_WallPlaster", StringComparison.OrdinalIgnoreCase)
-                        || fname.StartsWith("Arch_OppFacade", StringComparison.OrdinalIgnoreCase);
+                        || fname.StartsWith("Arch_OppFacade", StringComparison.OrdinalIgnoreCase)
+                        || fname.StartsWith("Arch_SheerLinen", StringComparison.OrdinalIgnoreCase);
 
                     importer.textureType = isNormal ? TextureImporterType.NormalMap : TextureImporterType.Default;
                     importer.convertToNormalmap = false;
@@ -1459,7 +1480,10 @@ namespace XiangYang.Editor
             float smoothness,
             Color emission,
             int renderQueue,
-            CullMode cull)
+            CullMode cull,
+            Texture2D baseMap = null,
+            Texture2D normalMap = null,
+            float bumpScale = 0.65f)
         {
             Shader lit = Shader.Find("Universal Render Pipeline/Lit");
             if (lit == null) throw new Exception("Missing shader: Universal Render Pipeline/Lit");
@@ -1474,6 +1498,18 @@ namespace XiangYang.Editor
                 mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
                 mat.SetOverrideTag("RenderType", "Transparent");
                 mat.SetColor("_BaseColor", baseColor);
+                mat.SetTexture("_BaseMap", baseMap);
+                if (normalMap != null)
+                {
+                    mat.SetTexture("_BumpMap", normalMap);
+                    mat.SetFloat("_BumpScale", bumpScale);
+                    mat.EnableKeyword("_NORMALMAP");
+                }
+                else
+                {
+                    mat.SetTexture("_BumpMap", null);
+                    mat.DisableKeyword("_NORMALMAP");
+                }
                 mat.SetFloat("_Metallic", metallic);
                 mat.SetFloat("_Smoothness", smoothness);
                 ConfigureEmission(mat, emission);

@@ -50,11 +50,11 @@ namespace XiangYang.Sim
         // Standing slightly back at z_room = -1.45m frames the full window, sunlit oak floor, woven rug, coffee table & sofa!
         public static readonly Vector3 FullRoomPos = new Vector3(0.0f, 0.0f, 1.45f);
         public const float FullRoomScale = 1.0f;
-        // Ergonomic lower-right floating lectern angled gently toward viewer: 100% of buttons, 32pt conclusion & 19:00 fit comfortably inside 1:1 & 16:9 FOV
-        // while keeping the entire sunlit rug, coffee table, sofa, plant, windowsill props & panoramic window unobstructed!
-        public static readonly Vector3 FullHudPos = new Vector3(0.32f, 1.06f, 1.04f);
+        // Ergonomic lower-center-right floating lectern angled gently toward viewer: clears the right-wall buyer rating plaque
+        // while keeping the sunlit rug, coffee table, sofa, plant, windowsill props & panoramic window unobstructed!
+        public static readonly Vector3 FullHudPos = new Vector3(0.06f, 1.02f, 1.04f);
         public const float FullHudPitchDeg = 10.0f;
-        public const float FullHudYawDeg = 13.0f;
+        public const float FullHudYawDeg = 6.0f;
         public const float FullHudScale = 0.78f;
 
         // Shared Space Constrained Volume: EXACT 0.90x uniform aspect ratio across X, Y, Z -> ZERO stretching!

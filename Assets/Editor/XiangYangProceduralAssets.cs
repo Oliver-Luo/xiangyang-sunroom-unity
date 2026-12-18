@@ -315,13 +315,13 @@ namespace XiangYang.Editor
                     float edgeU = Mathf.Min(u, 1f - u);
                     float edge = Mathf.Min(edgeU, edgeV);
 
-                    // Crisp architectural window-pane sunlight patch: sharp 4.0% (3-5% target) penumbra feather so mullions read cleanly!
-                    float alpha = SmoothStep01(0.0f, 0.040f, edge);
-                    float coreBoost = SmoothStep01(0.04f, 0.22f, edge) * 0.08f;
+                    // Natural sunlit penumbra feather (13.5% solar angular falloff + warm interior bounce, never a cutout slab)
+                    float alpha = SmoothStep01(0.0f, 0.135f, edge);
+                    float coreBoost = SmoothStep01(0.10f, 0.34f, edge) * 0.025f;
                     Color c = new Color(
                         1.00f,
-                        Mathf.Clamp01(0.975f + coreBoost * 0.25f),
-                        Mathf.Clamp01(0.910f + coreBoost * 0.50f),
+                        Mathf.Clamp01(0.945f + coreBoost * 0.25f),
+                        Mathf.Clamp01(0.790f + coreBoost * 0.45f),
                         alpha);
                     pixels[y * size + x] = c;
                 }
